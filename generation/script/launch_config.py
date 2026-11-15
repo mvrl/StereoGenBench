@@ -23,5 +23,3 @@ def _env_bool(name: str, default: bool) -> bool:
     if value in {'0', 'false', 'no', 'n', 'off'}:
         return False
     return bool(default)
-
-
