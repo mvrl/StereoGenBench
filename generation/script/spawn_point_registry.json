@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "maps": {
+    "AssetsvilleTown": {
+      "map_paths": ["/Game/AssetsvilleTown/Maps/Demonstration"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-123.93465, 1439.3735, 0.000006],
+        [2214.836853, 3280.922108, 0.000004],
+        [2494.088613, 6683.499862, -0.000003],
+        [4371.064146, 2578.844997, 1.000003],
+        [12857.892753, 2378.096728, 3.502268],
+        [19054.85, -1468.6, -0.00002],
+        [9298.0, -2952.5, -0.00013],
+        [7473.48, -2967.3, -0.00024],
+        [5929.52, -1931.5, -0.00005],
+        [3320.866, 79.909, -0.00006],
+        [-935.92, 389.045, -0.00007],
+        [-660.26, -2383.4, -0.00008],
+        [-2389.2, 1542.53, 100.9999],
+        [-12594.0, -3044.0, 0.00001],
+        [-13896.0, 2112.5, 0.0],
+        [-6484.6, 2013.68, 0.0],
+        [-3986.93, 456.57, 0.0]
+      ]
+    },
+    "Car_Dealer": {
+      "map_paths": ["/Game/Car_Dealer/Maps/Demo"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [376.638977, 1415.311258, 108.849658],
+        [431.825925, 797.268358, 437.014186],
+        [677.082529, 2369.450458, 108.849781],
+        [875.350572, 3209.077717, 109.066487]
+      ]
+    },
+    "RestaurantScene": {
+      "map_paths": ["/Game/RestaurantScene/Maps/Showcase"],
+      "cycle_fixed_spawn_locations_per_scene": false,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [158.04132, 7.766667, 20.000016]
+      ]
+    },
+    "GeunjeongjeonComplex": {
+      "map_paths": ["/Game/GeunjeongjeonComplex/Map/Demo_Geunjeongjeon"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [94.531239, 4519.305365, 412.687696],
+        [-504.645304, 4519.305365, 412.687697]
+      ]
+    },
+    "JapaneseStyleRoom": {
+      "map_paths": ["/Game/JapaneseStyleRoom/Levels/Map_Day"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-165.697964, 37.075493, 0.000004],
+        [-151.272219, -167.898931, 0.000002],
+        [34.996625, -251.495674, -0.000006],
+        [-155.751375, -659.978683, -23.4618],
+        [-1392.840722, -2046.2155, -27.999995]
+      ]
+    },
+    "JesuhabComplex": {
+      "map_paths": ["/Game/JesuhabComplex/Jesuhab/Map/Demo_Jesuhab"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-194.757605, 14605.63557, -564.000023],
+        [-1906.62569, 7392.003089, -564.000003],
+        [-315.338878, 7419.191235, -564.000007],
+        [2099.714682, -5498.286221, -564.0],
+        [-1969.263342, -5762.205384, -564.000005]
+      ]
+    },
+    "GangnyeongieonComplex": {
+      "map_paths": ["/Game/GangnyeongieonComplex/Maps/Demo_Gangnyeongjeon"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-11.218403, -6651.974201, 391.941254],
+        [741.406326, -6651.974201, 391.941249],
+        [-64.698894, -5278.049274, 297.609776],
+        [1561.269851, -5108.896537, 170.000001]
+      ]
+    },
+    "SeyeonjeongPavilion": {
+      "map_paths": ["/Game/SeyeonjeongPavilion/Level/Demo"],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-556.166246, -4042.811113, 1340.147138],
+        [-556.166247, -3397.119103, 1340.147138],
+        [-2994.113347, -4546.487658, 1397.621854],
+        [206.91589, -957.562456, 1338.040472],
+        [844.528657, -1720.599768, 1340.290678],
+        [738.44296, -38.05838, 1300.769857],
+        [-654.786537, 1069.287911, 1339.578005]
+      ]
+    },
+    "Modular_Scifi_Mechanic_Base": {
+      "map_paths": ["/Game/Modular_Scifi_Mechanic_Base/Map/Map"],
+      "layer_attempts_before_fallback": 4,
+      "preferred_spawn_layers_cm": [
+        {
+          "name": "z085",
+          "max_ground_delta_cm": 260.0,
+          "locations_cm": [
+            [-415.0, -520.0, 85.0]
+          ]
+        },
+        {
+          "name": "z145",
+          "max_ground_delta_cm": 300.0,
+          "locations_cm": [
+            [390.8, 68.8, 146.8],
+            [390.8, -993.7, 147.1],
+            [656.8, -1923.4, 137.1],
+            [-318.5, -462.5, 138.7]
+          ]
+        },
+        {
+          "name": "z248",
+          "max_ground_delta_cm": 320.0,
+          "locations_cm": [
+            [2933.5, 28.8, 247.6]
+          ]
+        },
+        {
+          "name": "z479",
+          "max_ground_delta_cm": 360.0,
+          "locations_cm": [
+            [-1078.9, -536.0, 479.0]
+          ]
+        },
+        {
+          "name": "z950",
+          "max_ground_delta_cm": 420.0,
+          "locations_cm": [
+            [-820.0, -70.0, 949.4],
+            [-1448.0, 210.0, 950.5],
+            [-1985.0, -524.0, 949.0]
+          ]
+        },
+        {
+          "name": "z1314",
+          "max_ground_delta_cm": 420.0,
+          "locations_cm": [
+            [-1813.1, -285.9, 1314.0],
+            [-1737.1, 1131.3, 1314.4]
+          ]
+        }
+      ]
+    },
+    "DeepWaterStation": {
+      "map_paths": [
+        "/Game/DeepWaterStation/Maps/DemoMapScalabilityEpic",
+        "/Game/DeepWaterStation/Maps/DemoMapScalabilityCinematic"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": false,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [10914.721367, 20658.733654, -948.1513],
+        [10088.782341, 18367.650821, -1159.999995],
+        [10109.391068, 16686.638322, -1160.000007],
+        [9289.100949, 16517.497233, -298.923773],
+        [8962.202618, 17182.590623, -407.794366]
+      ]
+    },
+    "UndergroundSciFi": {
+      "map_paths": [
+        "/Game/UndergroundSciFi/Maps/UndergroundSciFi_Demo"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [3848.925281, -747.848005, 99.99996],
+        [2685.967827, -1222.935537, 99.999879]
+      ]
+    },
+    "Stylized_Egypt": {
+      "map_paths": [
+        "/Game/Stylized_Egypt/Maps/Stylized_Egypt_Demo"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-2187.218343, 1060.592714, 100.000008],
+        [-2172.034136, -2888.696552, 99.999347]
+      ]
+    },
+    "Downtown_West": {
+      "map_paths": [
+        "/Game/Downtown_West/Maps/Demo_Environment"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-22393.272867, -270.919538, 2.577261],
+        [-23057.76846, 2759.045223, -16.053299],
+        [-18675.236701, -166.966364, 2.577251],
+        [-15570.134033, -34.96441, 2.577255],
+        [-6547.862872, -288.777109, 32.195703],
+        [-1974.522067, -33.097661, 2.577261],
+        [4814.240633, -117.740741, 2.577252],
+        [8995.325579, -867.761, 2.577047]
+      ]
+    },
+    "Scene_Saloon": {
+      "map_paths": [
+        "/Game/Scene_Saloon/Maps/Historic_Saloon"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": false,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [8543.347729, 327.144434, 355.301947]
+      ]
+    },
+    "Scene_UnfinishedBuilding": {
+      "map_paths": [
+        "/Game/Scene_UnfinishedBuilding/Maps/Industrial_UnfinishedBuilding"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": false,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [5622.016376, 1534.639693, 10.058982]
+      ]
+    },
+    "Light_Foliage": {
+      "map_paths": [
+        "/Game/Light_Foliage/Maps/Showcase"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [196.269902, 199.655773, 138.503773],
+        [-816.26519, -1090.383011, 111.89509]
+      ]
+    },
+    "OWD_Yucca_Pack": {
+      "map_paths": [
+        "/Game/OWD_Yucca_Pack/Maps/Scene"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [-9135.508709, -959.677052, 89.903379],
+        [-9135.508709, -367.105847, 89.903378]
+      ]
+    },
+    "AbandonedPowerPlant": {
+      "map_paths": [
+        "/Game/AbandonedPowerPlant/Maps/PowerPlant"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [2338.207087, 1346.201348, 0.000001],
+        [1422.740238, 917.651673, -0.000005]
+      ]
+    },
+    "UtopianCity": {
+      "map_paths": [
+        "/Game/UtopianCity/Maps/UtopianCityDemoMap"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [2152.030254, 1602.313452, 2499.99994],
+        [3787.955914, -1658.196633, 2504.99998],
+        [5035.570283, -1352.233046, 2500.00054],
+        [4505.81105, 2490.205551, 3169.999996]
+      ]
+    },
+    "STF": {
+      "map_paths": [
+        "/Game/STF/Pack03-LandscapePro/Maps/TestMap"
+      ],
+      "cycle_fixed_spawn_locations_per_scene": true,
+      "respect_fixed_spawn_location_z": true,
+      "trust_fixed_spawn_ground_height": true,
+      "bypass_fixed_spawn_validation": true,
+      "validate_grounded_reachable_spawn_location": false,
+      "reject_actor_ground_snap_without_mesh_support": false,
+      "reject_initial_floor_trace_failure": false,
+      "fixed_spawn_locations_cm": [
+        [1504.274229, 1692.55669, 35.848106],
+        [-9077.606853, 13429.839284, 99.972539]
+      ]
+    }
+  }
+}

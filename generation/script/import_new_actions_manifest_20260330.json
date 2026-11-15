@@ -1,0 +1,263 @@
+{
+  "source_actions_dir": "E:\\StereoDataset\\actions",
+  "new_action_candidate_count": 20,
+  "new_action_candidates": [
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Arm Stretching (1).fbx",
+      "asset_name": "AN_Arm_Stretching_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Arm_Stretching_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Arm Stretching.fbx",
+      "asset_name": "AN_Arm_Stretching",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Arm_Stretching"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Brooklyn Uprock.fbx",
+      "asset_name": "AN_Brooklyn_Uprock",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Brooklyn_Uprock"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Brutal Assassination (1).fbx",
+      "asset_name": "AN_Brutal_Assassination_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Brutal_Assassination_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Cards.fbx",
+      "asset_name": "AN_Cards",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Cards"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Dismissing Gesture.fbx",
+      "asset_name": "AN_Dismissing_Gesture",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Dismissing_Gesture"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Fist Fight B (1).fbx",
+      "asset_name": "AN_Fist_Fight_B_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Fist_Fight_B_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Flair.fbx",
+      "asset_name": "AN_Flair",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Flair"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Floating.fbx",
+      "asset_name": "AN_Floating",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Floating"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Joyful Jump.fbx",
+      "asset_name": "AN_Joyful_Jump",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Joyful_Jump"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Kettlebell Swing.fbx",
+      "asset_name": "AN_Kettlebell_Swing",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Kettlebell_Swing"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Light Hit To Head.fbx",
+      "asset_name": "AN_Light_Hit_To_Head",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Light_Hit_To_Head"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Old Man Idle.fbx",
+      "asset_name": "AN_Old_Man_Idle",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Old_Man_Idle"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Pistol Kneeling Idle.fbx",
+      "asset_name": "AN_Pistol_Kneeling_Idle",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Pistol_Kneeling_Idle"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Pontera.fbx",
+      "asset_name": "AN_Pontera",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Pontera"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Silly Dancing.fbx",
+      "asset_name": "AN_Silly_Dancing",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Silly_Dancing"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Skinning Test.fbx",
+      "asset_name": "AN_Skinning_Test",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Skinning_Test"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Talking At Watercooler.fbx",
+      "asset_name": "AN_Talking_At_Watercooler",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Talking_At_Watercooler"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Wave Hip Hop Dance.fbx",
+      "asset_name": "AN_Wave_Hip_Hop_Dance",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Wave_Hip_Hop_Dance"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Zombie Headbutt.fbx",
+      "asset_name": "AN_Zombie_Headbutt",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Zombie_Headbutt"
+    }
+  ],
+  "imported_now_count": 20,
+  "imported_now": [
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Arm Stretching (1).fbx",
+      "asset_name": "AN_Arm_Stretching_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Arm_Stretching_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Arm Stretching.fbx",
+      "asset_name": "AN_Arm_Stretching",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Arm_Stretching"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Brooklyn Uprock.fbx",
+      "asset_name": "AN_Brooklyn_Uprock",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Brooklyn_Uprock"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Brutal Assassination (1).fbx",
+      "asset_name": "AN_Brutal_Assassination_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Brutal_Assassination_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Cards.fbx",
+      "asset_name": "AN_Cards",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Cards"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Dismissing Gesture.fbx",
+      "asset_name": "AN_Dismissing_Gesture",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Dismissing_Gesture"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Fist Fight B (1).fbx",
+      "asset_name": "AN_Fist_Fight_B_1",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Fist_Fight_B_1"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Flair.fbx",
+      "asset_name": "AN_Flair",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Flair"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Floating.fbx",
+      "asset_name": "AN_Floating",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Floating"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Joyful Jump.fbx",
+      "asset_name": "AN_Joyful_Jump",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Joyful_Jump"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Kettlebell Swing.fbx",
+      "asset_name": "AN_Kettlebell_Swing",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Kettlebell_Swing"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Light Hit To Head.fbx",
+      "asset_name": "AN_Light_Hit_To_Head",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Light_Hit_To_Head"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Old Man Idle.fbx",
+      "asset_name": "AN_Old_Man_Idle",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Old_Man_Idle"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Pistol Kneeling Idle.fbx",
+      "asset_name": "AN_Pistol_Kneeling_Idle",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Pistol_Kneeling_Idle"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Pontera.fbx",
+      "asset_name": "AN_Pontera",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Pontera"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Silly Dancing.fbx",
+      "asset_name": "AN_Silly_Dancing",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Silly_Dancing"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Skinning Test.fbx",
+      "asset_name": "AN_Skinning_Test",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Skinning_Test"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Talking At Watercooler.fbx",
+      "asset_name": "AN_Talking_At_Watercooler",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Talking_At_Watercooler"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Wave Hip Hop Dance.fbx",
+      "asset_name": "AN_Wave_Hip_Hop_Dance",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Wave_Hip_Hop_Dance"
+    },
+    {
+      "source_fbx": "E:\\StereoDataset\\actions\\Zombie Headbutt.fbx",
+      "asset_name": "AN_Zombie_Headbutt",
+      "asset_path": "/Game/DatasetImported/Animations/AN_Zombie_Headbutt"
+    }
+  ],
+  "still_missing_count": 0,
+  "still_missing": [],
+  "source_import_result": {
+    "character_mesh_paths": [
+      "/Game/DatasetImported/Characters/Ch01_nonPBR/SK_Ch01_nonPBR",
+      "/Game/DatasetImported/Characters/Ch07_nonPBR/SK_Ch07_nonPBR",
+      "/Game/DatasetImported/Characters/Ch13_nonPBR/SK_Ch13_nonPBR",
+      "/Game/DatasetImported/Characters/Ch16_nonPBR/SK_Ch16_nonPBR",
+      "/Game/DatasetImported/Characters/Ch17_nonPBR/SK_Ch17_nonPBR",
+      "/Game/DatasetImported/Characters/Ch20_nonPBR/SK_Ch20_nonPBR",
+      "/Game/DatasetImported/Characters/Ch22_nonPBR/SK_Ch22_nonPBR",
+      "/Game/DatasetImported/Characters/Ch26_nonPBR/SK_Ch26_nonPBR",
+      "/Game/DatasetImported/Characters/Ch28_nonPBR/SK_Ch28_nonPBR",
+      "/Game/DatasetImported/Characters/Ch33_nonPBR/SK_Ch33_nonPBR",
+      "/Game/DatasetImported/Characters/Ch37_nonPBR/SK_Ch37_nonPBR",
+      "/Game/DatasetImported/Characters/Ch38_nonPBR/SK_Ch38_nonPBR",
+      "/Game/DatasetImported/Characters/Ch41_nonPBR/SK_Ch41_nonPBR",
+      "/Game/DatasetImported/Characters/Ch49_nonPBR/SK_Ch49_nonPBR",
+      "/Game/DatasetImported/Characters/Remy/SK_Remy"
+    ],
+    "animation_paths": [
+      "/Game/DatasetImported/Animations/AN_Arm_Stretching_1",
+      "/Game/DatasetImported/Animations/AN_Arm_Stretching",
+      "/Game/DatasetImported/Animations/AN_Block_With_Rifle",
+      "/Game/DatasetImported/Animations/AN_Boxing",
+      "/Game/DatasetImported/Animations/AN_Brooklyn_Uprock",
+      "/Game/DatasetImported/Animations/AN_Brutal_Assassination_1",
+      "/Game/DatasetImported/Animations/AN_Cards",
+      "/Game/DatasetImported/Animations/AN_Dig_And_Plant_Seeds",
+      "/Game/DatasetImported/Animations/AN_Dismissing_Gesture",
+      "/Game/DatasetImported/Animations/AN_Fist_Fight_B_1",
+      "/Game/DatasetImported/Animations/AN_Flair",
+      "/Game/DatasetImported/Animations/AN_Floating",
+      "/Game/DatasetImported/Animations/AN_Golf_Bad_Shot",
+      "/Game/DatasetImported/Animations/AN_Golf_Chip",
+      "/Game/DatasetImported/Animations/AN_Hip_Hop_Dancing",
+      "/Game/DatasetImported/Animations/AN_Joyful_Jump",
+      "/Game/DatasetImported/Animations/AN_Kettlebell_Swing",
+      "/Game/DatasetImported/Animations/AN_Light_Hit_To_Head",
+      "/Game/DatasetImported/Animations/AN_Old_Man_Idle",
+      "/Game/DatasetImported/Animations/AN_Petting_Animal",
+      "/Game/DatasetImported/Animations/AN_Pistol_Kneeling_Idle",
+      "/Game/DatasetImported/Animations/AN_Pontera",
+      "/Game/DatasetImported/Animations/AN_Praying",
+      "/Game/DatasetImported/Animations/AN_Silly_Dancing",
+      "/Game/DatasetImported/Animations/AN_Skinning_Test",
+      "/Game/DatasetImported/Animations/AN_Standing_Greeting",
+      "/Game/DatasetImported/Animations/AN_Talking_At_Watercooler",
+      "/Game/DatasetImported/Animations/AN_Taunt",
+      "/Game/DatasetImported/Animations/AN_Wave_Hip_Hop_Dance",
+      "/Game/DatasetImported/Animations/AN_Zombie_Headbutt"
+    ],
+    "shared_skeleton_path": "/Game/characters/Ch33_nonPBR_Skeleton"
+  }
+}

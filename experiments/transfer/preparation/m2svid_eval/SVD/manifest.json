@@ -1,0 +1,182 @@
+[
+  {
+    "scene_id": "SVD_0009_73",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0009_73.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0009_73.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 5.06640625,
+    "hole_fraction": 0.09216094017028809
+  },
+  {
+    "scene_id": "SVD_0001_32",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0001_32.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0001_32.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 1.6875,
+    "hole_fraction": 0.008696794509887695
+  },
+  {
+    "scene_id": "SVD_0001_24",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0001_24.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0001_24.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 1.892578125,
+    "hole_fraction": 0.009592056274414062
+  },
+  {
+    "scene_id": "SVD_0005_44",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0005_44.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0005_44.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 12.203125,
+    "hole_fraction": 0.04664778709411621
+  },
+  {
+    "scene_id": "SVD_0003_51",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0003_51.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0003_51.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 2.806640625,
+    "hole_fraction": 0.020628929138183594
+  },
+  {
+    "scene_id": "SVD_0009_89",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0009_89.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0009_89.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 10.859375,
+    "hole_fraction": 0.09327101707458496
+  },
+  {
+    "scene_id": "SVD_0008_53",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0008_53.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0008_53.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 8.9765625,
+    "hole_fraction": 0.05252671241760254
+  },
+  {
+    "scene_id": "SVD_0005_81",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0005_81.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0005_81.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 9.765625,
+    "hole_fraction": 0.06445431709289551
+  },
+  {
+    "scene_id": "SVD_0005_3",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0005_3.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0005_3.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 11.8203125,
+    "hole_fraction": 0.04784822463989258
+  },
+  {
+    "scene_id": "SVD_0002_3",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0002_3.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0002_3.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 1.892578125,
+    "hole_fraction": 0.009669303894042969
+  },
+  {
+    "scene_id": "SVD_0005_9",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0005_9.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0005_9.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 11.984375,
+    "hole_fraction": 0.04836773872375488
+  },
+  {
+    "scene_id": "SVD_0001_88",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0001_88.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0001_88.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 2.294921875,
+    "hole_fraction": 0.012116432189941406
+  },
+  {
+    "scene_id": "SVD_0002_86",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0002_86.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0002_86.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 2.626953125,
+    "hole_fraction": 0.01003885269165039
+  },
+  {
+    "scene_id": "SVD_0009_76",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0009_76.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0009_76.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 5.36328125,
+    "hole_fraction": 0.10047411918640137
+  },
+  {
+    "scene_id": "SVD_0004_46",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0004_46.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0004_46.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 7.32421875,
+    "hole_fraction": 0.051073312759399414
+  },
+  {
+    "scene_id": "SVD_0008_25",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0008_25.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0008_25.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 8.71875,
+    "hole_fraction": 0.0545194149017334
+  },
+  {
+    "scene_id": "SVD_0005_2",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0005_2.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0005_2.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 10.2578125,
+    "hole_fraction": 0.04705047607421875
+  },
+  {
+    "scene_id": "SVD_0008_13",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0008_13.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0008_13.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 17.734375,
+    "hole_fraction": 0.15188837051391602
+  },
+  {
+    "scene_id": "SVD_0004_67",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0004_67.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0004_67.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 5.94140625,
+    "hole_fraction": 0.02425360679626465
+  },
+  {
+    "scene_id": "SVD_0003_16",
+    "left_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_0/SVD_0003_16.mp4",
+    "right_path": "/storage1/fs1/jacobsn/Active/user_f.qiao/datasets/stereo_video/FINAL/SVD/camera_1/SVD_0003_16.mp4",
+    "baseline": "0.0638",
+    "frames": 16,
+    "median_disparity_px": 2.75390625,
+    "hole_fraction": 0.019446134567260742
+  }
+]

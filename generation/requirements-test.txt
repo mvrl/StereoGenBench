@@ -1,0 +1,2 @@
+-r requirements-io.txt
+pytest>=8

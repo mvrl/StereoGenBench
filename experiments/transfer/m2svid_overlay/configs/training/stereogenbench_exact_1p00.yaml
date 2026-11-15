@@ -1,0 +1,15 @@
+# Isolated final-leg continuation used only to capture the strictly requested
+# one-full-data-epoch state.  The main trainer stays untouched.  Lightning's
+# DeepSpeed checkpoint records global_step one before Trainer.max_steps, hence
+# max_steps=31838 emits a checkpoint whose latest tag is global_step31837.
+lightning:
+  trainer:
+    max_steps: 31838
+  callbacks:
+    metrics_over_trainsteps_checkpoint:
+      params:
+        # Avoid a redundant intermediate train-step directory; save_last
+        # writes the full DeepSpeed state exactly when max_steps is reached.
+        every_n_train_steps: 999999
+        save_top_k: 0
+        save_last: true

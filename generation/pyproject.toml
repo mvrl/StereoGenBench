@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stereogenbench-io"
+version = "0.1.0"
+description = "Frame-aligned RGB, logarithmic metric-depth, and pose access for StereoGenBench"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "StereoGenBench Authors" }]
+dependencies = [
+  "numpy>=1.24",
+  "av>=12",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stereogenbench_io*"]

@@ -1,0 +1,22 @@
+data:
+  target: m2svid.data.lightning_datasets.Stereo4dLightningDataset
+  params:
+    batch_size: 1
+    num_workers: 2
+    train_kwargs: {}
+    eval_kwargs: {}
+    common_kwargs:
+      split: test
+      metadata_path: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/Argoverse/subsets/test.json
+      spatial_transform_type: resize_center_crop
+      fps: 5
+      frame_number: 16
+      resolution: [512, 512]
+      data_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/Argoverse
+      reprojected_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/Argoverse/reprojected
+      mask_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/Argoverse/reprojected_mask
+      reprojected_closing_holes_kernel: 11
+      left_condition_view: true
+      return_reprojected: true
+      ensure_correct: false
+      mask_antialias: false
