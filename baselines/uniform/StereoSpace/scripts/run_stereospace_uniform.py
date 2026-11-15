@@ -10,6 +10,8 @@ import sys
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
+
 import cv2
 import numpy as np
 import torch
@@ -19,17 +21,10 @@ from omegaconf import OmegaConf
 from PIL import Image
 from torch.amp import autocast
 
-STEREOSPACE_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/"
-    "OpenSourceStereoModels/repos/stereospace"
-)
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/StereoSpace"
-)
+STEREOSPACE_REPO = WORKSPACE / 'third_party/stereospace'
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/StereoSpace'
 DEFAULT_MANIFEST = (
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
+    str(WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv')
 )
 DEFAULT_CONFIG = WORK_ROOT / "configs" / "stereospace_local.yaml"
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "StereoSpace"

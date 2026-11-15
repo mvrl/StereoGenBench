@@ -120,10 +120,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def read_manifest(path: Path, source_view: str) -> list[dict[str, str]]:
-    with path.open(newline="", encoding="utf-8") as handle:
-        rows = [row for row in csv.DictReader(handle) if row.get("source_view") == source_view]
-    return sorted(rows, key=lambda row: row["sample_view_id"])
+from table_utils import read_manifest, group_for_row, write_csv
 
 
 def video_info(path: Path) -> dict[str, Any]:
@@ -133,21 +130,6 @@ def video_info(path: Path) -> dict[str, Any]:
     frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     cap.release()
     return {"opened": True, "frames": frames}
-
-
-def group_for_row(split: str, row: dict[str, str]) -> str:
-    if split == "uniform":
-        return "seen_uniform"
-    if split == "ipd_gaussian":
-        return "seen_ipd"
-    sample_view_id = row.get("sample_view_id", "")
-    sample_id = row.get("sample_id", sample_view_id)
-    key = sample_id or sample_view_id
-    if key.startswith("IPD_Gaussian__") or sample_view_id.startswith("IPD_Gaussian__"):
-        return "unseen_ipd"
-    if key.startswith("Uniform__") or sample_view_id.startswith("Uniform__"):
-        return "unseen_uniform"
-    return "unseen_unknown"
 
 
 def collect_pairs(rows: list[dict[str, str]], args: argparse.Namespace) -> tuple[dict[str, list[VideoPair]], list[dict[str, Any]]]:
@@ -305,20 +287,6 @@ def frechet_distance(real: FeatureStats, fake: FeatureStats, eps: float = 1e-6) 
         covmean = covmean.real
     fid = float(diff @ diff + np.trace(sigma1 + sigma2 - 2.0 * covmean))
     return max(fid, 0.0)
-
-
-def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
-    fields: list[str] = []
-    for row in rows:
-        for key in row:
-            if key not in fields:
-                fields.append(key)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({key: row.get(key) for key in fields})
 
 
 def main() -> int:

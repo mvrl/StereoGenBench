@@ -1,0 +1,268 @@
+{
+  "schema_version": "stereogenbench-resolution-all11-direct-v1",
+  "experiment_id": "EXP-RES-ALL11-01",
+  "study_scope": "table5_release_prediction_scorer_sensitivity",
+  "selection_unit": "sample_view_id",
+  "media_contract": "complete generated_right.mp4 sequences",
+  "metrics": [
+    "psnr",
+    "ssim"
+  ],
+  "metric_parameters": {
+    "source_view": "left",
+    "frame_stride": 1,
+    "ssim_border": 3,
+    "psnr_data_range": 255,
+    "ssim_data_range": 255
+  },
+  "transform": {
+    "adapter": "direct_stretch",
+    "interpolation": "opencv_inter_cubic",
+    "prediction_rule": "decode prediction and resize independently to scoring grid",
+    "target_rule": "decode original target and resize independently to scoring grid"
+  },
+  "grids": [
+    {
+      "grid_id": "416x240",
+      "width": 416,
+      "height": 240
+    },
+    {
+      "grid_id": "624x360",
+      "width": 624,
+      "height": 360
+    },
+    {
+      "grid_id": "832x480",
+      "width": 832,
+      "height": 480
+    }
+  ],
+  "shards_per_cell": 4,
+  "expected_task_count": 264,
+  "expected_merged_rows": 16170,
+  "analysis_contract": {
+    "aggregation": "unweighted_mean_of_clip_level_metrics",
+    "mode": "descriptive_sensitivity_only",
+    "ranking_policy": "within_tier_and_media_type_only_minimum_two_methods",
+    "rank_cohorts": [
+      {
+        "pool": "G0:image",
+        "tier": "G0",
+        "media_type": "image",
+        "method_count": 4
+      },
+      {
+        "pool": "G0:video",
+        "tier": "G0",
+        "media_type": "video",
+        "method_count": 2
+      },
+      {
+        "pool": "G2:video",
+        "tier": "G2",
+        "media_type": "video",
+        "method_count": 3
+      }
+    ],
+    "prohibited_claims": [
+      "cross_tier_ranking",
+      "cross_media_ranking",
+      "equivalence_without_preregistered_margin",
+      "robustness_from_point_estimates_alone"
+    ]
+  },
+  "server": {
+    "python": "/path/to/workspace/anaconda/envs/foundation_stereo/bin/python",
+    "evaluator": {
+      "path": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/evaluate_uniform_metrics_full.py",
+      "sha256": "c9fd464ab6d6ad4eb871cbf38edd7aa78d2ee2834da3ee9d1566e030585f7246"
+    },
+    "allowed_run_root": "/path/to/workspace/projects/Ice_temp/StereoGenBench_rebuttal_20260723/responses/closed_loop/experiments/pending_runs/EXP-RES-ALL11-01"
+  },
+  "branches": [
+    {
+      "branch": "uniform",
+      "manifest": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv",
+      "manifest_sha256": "effef0ace84ac427f30a1eec92454bdf3955b7269e94bd97180db22a1825b5dc",
+      "expected_manifest_rows": 286,
+      "selection_policy": "all_methods_exact_manifest",
+      "expected_selected_rows": 286
+    },
+    {
+      "branch": "ipd_gaussian",
+      "manifest": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/GenStereo/manifests/ipd_gaussian_left_right_views.csv",
+      "manifest_sha256": "a850ec71412c03a23daf5d2feb3cd16212903b93db485b8b7e9801423f4e7c08",
+      "expected_manifest_rows": 268,
+      "selection_policy": "all_method_complete_case_intersection",
+      "expected_selected_rows": 204
+    }
+  ],
+  "methods": [
+    {
+      "method": "GenStereo",
+      "variant": "GenStereo",
+      "media_type": "image",
+      "tier": "G0",
+      "working_size": "768x768",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/GenStereo/predictions/GenStereo",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/GenStereo/predictions/GenStereo"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "StereoDiffusion",
+      "variant": "StereoDiffusionOracleDisparity",
+      "media_type": "image",
+      "tier": "G0",
+      "working_size": "512x512",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoDiffusion/predictions/StereoDiffusionOracleDisparity",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoDiffusion/predictions/StereoDiffusionOracleDisparity"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "ZeroStereo",
+      "variant": "ZeroStereoOracleGT",
+      "media_type": "image",
+      "tier": "G0",
+      "working_size": "native_with_internal_oom_retry_downscale",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/ZeroStereo/predictions/ZeroStereoOracleGT",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/ZeroStereo/predictions/ZeroStereoOracleGT"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "StereoFromMono",
+      "variant": "StereoFromMonoGTWarpedRightBenchmarkTorch24_320x192",
+      "media_type": "image",
+      "tier": "G0",
+      "working_size": "320x192",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoFromMono/predictions/StereoFromMonoGTWarpedRightBenchmarkTorch24_320x192",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoFromMono/predictions/StereoFromMonoGTWarpedRightBenchmarkTorch24_320x192"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "StereoSpace",
+      "variant": "StereoSpace",
+      "media_type": "image",
+      "tier": "G1",
+      "working_size": "768x768",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoSpace/predictions/StereoSpace",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoSpace/predictions/StereoSpace"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "Mono2Stereo",
+      "variant": "Mono2StereoMonocularOfficial",
+      "media_type": "image",
+      "tier": "G2",
+      "working_size": "1280x800",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/Mono2Stereo/predictions/Mono2StereoMonocularOfficial",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/Mono2Stereo/predictions/Mono2StereoMonocularOfficial"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "SVG",
+      "variant": "SVGOracleInverseDepth",
+      "media_type": "video",
+      "tier": "G0",
+      "working_size": "576x320",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/SVG/predictions/SVGOracleInverseDepth",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/SVG/predictions/SVGOracleInverseDepth"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 204
+      }
+    },
+    {
+      "method": "StereoCrafter",
+      "variant": "StereoCrafterGT",
+      "media_type": "video",
+      "tier": "G0",
+      "working_size": "512x512",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoCrafter/predictions/StereoCrafterGT",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoCrafter/predictions/StereoCrafterGT"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "ImmersePro",
+      "variant": "ImmerseProOfficial",
+      "media_type": "video",
+      "tier": "G2",
+      "working_size": "384x384",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/ImmersePro/predictions/ImmerseProOfficial",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/ImmersePro/predictions/ImmerseProOfficial"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "StereoCrafter-Zero",
+      "variant": "StereoCrafterZeroSingleFrame1024DepthCrafter",
+      "media_type": "video",
+      "tier": "G2",
+      "working_size": "1024x576",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoCrafter-Zero/predictions/StereoCrafterZeroSingleFrame1024DepthCrafter",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoCrafter-Zero/predictions/StereoCrafterZeroSingleFrame1024DepthCrafter"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    },
+    {
+      "method": "StereoPilot",
+      "variant": "StereoPilot",
+      "media_type": "video",
+      "tier": "G2",
+      "working_size": "832x480",
+      "prediction_roots": {
+        "uniform": "/path/to/workspace/benchmark_model_evaluation/image_models/uniform/StereoPilot/predictions/StereoPilot",
+        "ipd_gaussian": "/path/to/workspace/benchmark_model_evaluation/image_models/IPD_gaussian/StereoPilot/predictions/StereoPilot"
+      },
+      "expected_prediction_counts": {
+        "uniform": 286,
+        "ipd_gaussian": 268
+      }
+    }
+  ]
+}

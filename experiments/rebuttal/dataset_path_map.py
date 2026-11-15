@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -10,12 +9,7 @@ from pathlib import Path
 PATH_MAP_SCHEMA_VERSION = "stereogenbench-release-to-raw-path-map-v1"
 
 
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from analysis_core import file_sha256
 
 
 def load_path_map(

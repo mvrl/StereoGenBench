@@ -8,13 +8,12 @@ Per selected scene we save disparity for the first --nframes frames at --size^2,
 so the disparity is already at the eval resolution the warp step will use.
 """
 import argparse, os, sys, csv, random
+from pathlib import Path
+from types import SimpleNamespace
 import numpy as np
 import cv2
 
-FS_DIR = "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/StereoVideo/FoundationStereo"
-sys.path.insert(0, FS_DIR)
-os.chdir(FS_DIR)  # so `core` package imports resolve and cfg.yaml is found
-from run_foundation_stereo import load_model, infer_disparity  # noqa: E402
+FS_DIR = os.environ.get("FOUNDATION_STEREO_ROOT", str(Path(__file__).resolve().parents[3] / "third_party/FoundationStereo"))
 
 
 def read_frames(path, n, size):
@@ -41,17 +40,16 @@ def main():
     ap.add_argument("--ckpt", default=os.path.join(FS_DIR, "pretrained_models/11-33-40/model_best_bp2.pth"))
     a = ap.parse_args()
 
+    sys.path.insert(0, FS_DIR)
+    from run_foundation_stereo import load_model, infer_disparity
+
     rows = list(csv.DictReader(open(a.meta)))
     rng = random.Random(a.seed)
     rng.shuffle(rows)
     rows = rows[: a.n]
     print(f"[disp] {a.meta}: {len(rows)} scenes selected (seed {a.seed})", flush=True)
 
-    class MArgs:  # load_model merges __dict__ into cfg; only ckpt_path is required
-        pass
-    margs = MArgs()
-    margs.ckpt_path = a.ckpt
-    model = load_model(margs)
+    model = load_model(SimpleNamespace(ckpt_path=a.ckpt))
     print(f"[disp] model loaded: {a.ckpt}", flush=True)
 
     disp_dir = os.path.join(a.out, "disparity")

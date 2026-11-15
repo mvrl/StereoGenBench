@@ -54,18 +54,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def clean_float(value: Any) -> float | None:
-    if value is None:
-        return None
-    if isinstance(value, str) and value == "inf":
-        return float("inf")
-    try:
-        out = float(value)
-    except (TypeError, ValueError):
-        return None
-    if math.isnan(out):
-        return None
-    return out
+from table_utils import clean_float, fmt
 
 
 def finite_stats(values: list[Any]) -> dict[str, float | int | None]:
@@ -86,25 +75,7 @@ def finite_stats(values: list[Any]) -> dict[str, float | int | None]:
     }
 
 
-def read_manifest(path: Path, source_view: str) -> list[dict[str, str]]:
-    with path.open(newline="", encoding="utf-8") as handle:
-        rows = [row for row in csv.DictReader(handle) if row.get("source_view") == source_view]
-    return sorted(rows, key=lambda row: row["sample_view_id"])
-
-
-def group_for_row(split: str, row: dict[str, str]) -> str:
-    if split == "uniform":
-        return "seen_uniform"
-    if split == "ipd_gaussian":
-        return "seen_ipd"
-    sample_view_id = row.get("sample_view_id", "")
-    sample_id = row.get("sample_id", sample_view_id)
-    key = sample_id or sample_view_id
-    if key.startswith("IPD_Gaussian__") or sample_view_id.startswith("IPD_Gaussian__"):
-        return "unseen_ipd"
-    if key.startswith("Uniform__") or sample_view_id.startswith("Uniform__"):
-        return "unseen_uniform"
-    return "unseen_unknown"
+from table_utils import read_manifest, group_for_row, write_csv
 
 
 def discover_variants(root: Path, include_smoke: bool) -> list[tuple[str, str, Path]]:
@@ -117,29 +88,6 @@ def discover_variants(root: Path, include_smoke: bool) -> list[tuple[str, str, P
                 continue
             variants.append((model_dir.name, variant_dir.name, variant_dir))
     return variants
-
-
-def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
-    fields: list[str] = []
-    for row in rows:
-        for key in row:
-            if key not in fields:
-                fields.append(key)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({key: row.get(key) for key in fields})
-
-
-def fmt(value: Any, digits: int = 4) -> str:
-    if value is None:
-        return "-"
-    try:
-        return f"{float(value):.{digits}f}"
-    except (TypeError, ValueError):
-        return str(value)
 
 
 def main() -> int:

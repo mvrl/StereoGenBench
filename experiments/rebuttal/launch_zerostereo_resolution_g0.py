@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib
 import json
 import os
@@ -38,12 +37,7 @@ def restore_hydra_main_module(previous: str | None) -> None:
         os.environ["HYDRA_MAIN_MODULE"] = previous
 
 
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from analysis_core import file_sha256
 
 
 def split_arguments() -> tuple[argparse.Namespace, list[str]]:

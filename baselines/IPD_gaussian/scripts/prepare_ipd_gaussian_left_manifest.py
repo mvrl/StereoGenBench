@@ -7,19 +7,21 @@ import json
 import subprocess
 import time
 from fractions import Fraction
+import os
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[3]))
 
 import cv2
 import numpy as np
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
+ROOT = WORKSPACE
 DEFAULT_INPUT_MANIFEST = (
     ROOT
-    / "benchmark_model_evaluation/metadata/IPD_gaussian/frame040_manual_filter_20260428/"
-    "manifests/frame040_manual_filter_manifest.csv"
+    / 'runs/manifests/IPD_gaussian/frame040_manual_filter_20260428/manifests/frame040_manual_filter_manifest.csv'
 )
-DEFAULT_OUTPUT_ROOT = ROOT / "benchmark_model_evaluation/image_models/IPD_gaussian/GenStereo"
+DEFAULT_OUTPUT_ROOT = ROOT / 'runs/baselines/IPD_gaussian/GenStereo'
 DEPTH_RAW_MAX = 65535.0
 MIN_DEPTH_M = 0.1
 MAX_DEPTH_M = 5000.0

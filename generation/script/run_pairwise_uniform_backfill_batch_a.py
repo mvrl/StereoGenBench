@@ -15,21 +15,7 @@ DEFAULT_HISTOGRAM_PATH = "./_workspace/last_dance/_pairwise_uniform_baseline_his
 DEFAULT_SCENES_PER_TRUSTED_SPAWN = 15
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
-
-
-def _env_str(name: str, default: str) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return str(default)
-    return str(raw_value).strip() or str(default)
+from launch_config import _env_int, _env_str
 
 
 def _run_module(module_name: str):

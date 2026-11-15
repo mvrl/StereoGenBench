@@ -14,6 +14,8 @@ import sys
 import time
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from types import SimpleNamespace
 from typing import Any
 
@@ -22,13 +24,13 @@ import numpy as np
 from PIL import Image
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-DEFAULT_REPO = ROOT / "projects/Ice_temp/OpenSourceStereoModels/repos/StereoDiffusion"
-DEFAULT_DPT = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/stereodiffusion/midas_models/dpt_hybrid-midas-501f0c75.pt"
-DEFAULT_OUT = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoDiffusion/predictions/StereoDiffusionOracleDisparity"
-DEFAULT_WORK = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoDiffusion/work/StereoDiffusionOracleDisparity"
-DEFAULT_LOG = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoDiffusion/logs/stereodiffusion/status_oracle_disparity.jsonl"
+ROOT = WORKSPACE
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
+DEFAULT_REPO = ROOT / 'third_party/StereoDiffusion'
+DEFAULT_DPT = ROOT / 'checkpoints/stereodiffusion/midas_models/dpt_hybrid-midas-501f0c75.pt'
+DEFAULT_OUT = ROOT / 'runs/baselines/uniform/StereoDiffusion/predictions/StereoDiffusionOracleDisparity'
+DEFAULT_WORK = ROOT / 'runs/baselines/uniform/StereoDiffusion/work/StereoDiffusionOracleDisparity'
+DEFAULT_LOG = ROOT / 'runs/baselines/uniform/StereoDiffusion/logs/stereodiffusion/status_oracle_disparity.jsonl'
 
 
 def parse_args() -> argparse.Namespace:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -30,6 +31,7 @@ BASE_FIELDS = [
     "baseline_cm",
     "baseline_bin_cm",
     "prediction_relpath",
+    "prediction_sha256",
     "target_rgb_relpath",
     "prediction_native_width",
     "prediction_native_height",
@@ -113,6 +115,9 @@ class PairedMetricMergeTests(unittest.TestCase):
                             "prediction_relpath": (
                                 f"{method}/{sample_id}.png"
                             ),
+                            "prediction_sha256": hashlib.sha256(
+                                f"fixture:{method}/{sample_id}".encode()
+                            ).hexdigest(),
                             "prediction_native_width": 1024,
                             "prediction_native_height": 576,
                             "target_native_width": 1024,

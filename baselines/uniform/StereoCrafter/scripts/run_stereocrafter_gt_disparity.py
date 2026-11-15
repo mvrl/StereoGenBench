@@ -11,23 +11,16 @@ import sys
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
+
 import cv2
 import numpy as np
 import torch
 import torch.nn as nn
 
-STEREOCRAFTER_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/MetricSVG/"
-    "StereoCrafter/StereoCrafter"
-)
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/StereoCrafter"
-)
-DEFAULT_MANIFEST = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-)
+STEREOCRAFTER_REPO = WORKSPACE / 'third_party/StereoCrafter'
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/StereoCrafter'
+DEFAULT_MANIFEST = WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "StereoCrafterGT"
 DEFAULT_PRETRAINED = STEREOCRAFTER_REPO / "weights" / "stable-video-diffusion-img2vid-xt-1-1"
 DEFAULT_STEREO_UNET = STEREOCRAFTER_REPO / "weights" / "StereoCrafter"

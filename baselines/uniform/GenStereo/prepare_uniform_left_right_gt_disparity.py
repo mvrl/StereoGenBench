@@ -6,19 +6,16 @@ import csv
 import json
 import subprocess
 import time
+import os
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[3]))
 
 import cv2
 import numpy as np
 
-DEFAULT_INPUT_MANIFEST = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "metadata/uniform/supplement_uniform_20260421/current_uniform_all_scenes_20260421.csv"
-)
-DEFAULT_OUTPUT_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo"
-)
+DEFAULT_INPUT_MANIFEST = WORKSPACE / 'runs/manifests/uniform/supplement_uniform_20260421/current_uniform_all_scenes_20260421.csv'
+DEFAULT_OUTPUT_ROOT = WORKSPACE / 'runs/baselines/uniform/GenStereo'
 DEPTH_RAW_MAX = 65535.0
 MANIFEST_FIELDS = [
     "sample_view_id",

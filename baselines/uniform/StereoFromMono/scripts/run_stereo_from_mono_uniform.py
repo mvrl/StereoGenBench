@@ -20,6 +20,8 @@ import time
 import traceback
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from typing import Any
 
 import cv2
@@ -27,14 +29,14 @@ import numpy as np
 import torch
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-DEFAULT_REPO = ROOT / "projects/Ice_temp/OpenSourceStereoModels/repos/stereo-from-mono"
-DEFAULT_WEIGHTS = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/stereo_from_mono/hourglass_midas_release"
+ROOT = WORKSPACE
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
+DEFAULT_REPO = ROOT / 'third_party/stereo-from-mono'
+DEFAULT_WEIGHTS = ROOT / 'checkpoints/stereo_from_mono/hourglass_midas_release'
 DEFAULT_VARIANT = "StereoFromMonoGTWarpedRightSmoke"
-DEFAULT_OUT = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoFromMono/predictions" / DEFAULT_VARIANT
-DEFAULT_WORK = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoFromMono/work" / DEFAULT_VARIANT
-DEFAULT_LOG = ROOT / "benchmark_model_evaluation/image_models/uniform/StereoFromMono/logs/stereo_from_mono/status_gt_warped_right_smoke.jsonl"
+DEFAULT_OUT = ROOT / 'runs/baselines/uniform/StereoFromMono/predictions' / DEFAULT_VARIANT
+DEFAULT_WORK = ROOT / 'runs/baselines/uniform/StereoFromMono/work' / DEFAULT_VARIANT
+DEFAULT_LOG = ROOT / 'runs/baselines/uniform/StereoFromMono/logs/stereo_from_mono/status_gt_warped_right_smoke.jsonl'
 
 
 def parse_args() -> argparse.Namespace:

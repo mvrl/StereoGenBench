@@ -8,15 +8,14 @@ import socket
 import sys
 import time
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from types import SimpleNamespace
 
 import torch
 from omegaconf import OmegaConf
 
-STEREOSPACE_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/"
-    "OpenSourceStereoModels/repos/stereospace"
-)
+STEREOSPACE_REPO = WORKSPACE / 'third_party/stereospace'
 
 sys.path.insert(0, str(STEREOSPACE_REPO))
 import inference as stereospace_inference  # noqa: E402

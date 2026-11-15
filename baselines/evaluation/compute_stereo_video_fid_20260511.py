@@ -12,6 +12,8 @@ import socket
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[2]))
 from typing import Any
 
 import cv2
@@ -21,8 +23,8 @@ from pytorch_fid.inception import InceptionV3
 from scipy import linalg
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_OUTPUT_ROOT = ROOT / "benchmark_model_evaluation/image_models/evaluation/stereo_video_fid_v1_current"
+ROOT = WORKSPACE
+DEFAULT_OUTPUT_ROOT = ROOT / 'runs/baselines/evaluation/stereo_video_fid_v1_current'
 
 
 @dataclass

@@ -33,11 +33,7 @@ _DEPTH_ROUNDTRIP_API = None
 _CAMERA_NAME_SUFFIX_PATTERN = re.compile(r"(?:^|_)Cam_(\d+)$", re.IGNORECASE)
 
 
-def _env_bool(name: str, default: bool = False) -> bool:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return bool(default)
-    return str(raw_value).strip().lower() in {"1", "true", "yes", "on"}
+from launch_config import _env_bool
 
 
 def _short_camera_dir_name(camera_name: str) -> str:

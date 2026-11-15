@@ -15,7 +15,7 @@ if SCRIPT_DIR not in sys.path:
 DEFAULT_OUTPUT_DIR = "./_workspace/last_dance"
 DEFAULT_SCENES_PER_SPAWN_POINT = 100
 DEFAULT_HISTOGRAM_PATH = "./_workspace/last_dance/_pairwise_uniform_baseline_histogram.json"
-DEFAULT_TRAIN_MAP_DIR = "F:/Stereo_dataset/train/Pairwise_Uniform/SeyeonjeongPavilion"
+DEFAULT_TRAIN_MAP_DIR = os.path.join(os.environ.get("STEREOGENBENCH_DATASET_ROOT", "./data"), "train/Pairwise_Uniform/SeyeonjeongPavilion")
 DEFAULT_IMPORT_LEDGER_PATH = (
     "./_workspace/last_dance/_trajectory_usage_registry/train_split_import_registry.json"
 )
@@ -35,21 +35,7 @@ POSITION_QUANTIZATION_CM = 50.0
 YAW_QUANTIZATION_DEG = 15.0
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
-
-
-def _env_str(name: str, default: str) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return str(default)
-    return str(raw_value).strip() or str(default)
+from launch_config import _env_int, _env_str
 
 
 def _normalize_path(path_value: str) -> str:

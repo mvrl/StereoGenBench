@@ -7,14 +7,17 @@ import argparse
 import csv
 import importlib.util
 import json
+import os
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[2]))
 from typing import Any
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_SOURCE_ROOT = ROOT / "datasets/stereo_video/eval/MapSeenInTrain"
-DEFAULT_OUTPUT_ROOT = ROOT / "benchmark_model_evaluation/image_models/evaluation/metric_calibration_controls_20260507/GenStereo"
-BASE_PREP_SCRIPT = ROOT / "benchmark_model_evaluation/image_models/IPD_gaussian/scripts/prepare_ipd_gaussian_left_manifest.py"
+ROOT = WORKSPACE
+DEFAULT_SOURCE_ROOT = ROOT / 'data/stereo_video/eval/MapSeenInTrain'
+DEFAULT_OUTPUT_ROOT = ROOT / 'runs/baselines/evaluation/metric_calibration_controls_20260507/GenStereo'
+BASE_PREP_SCRIPT = ROOT / 'baselines/IPD_gaussian/scripts/prepare_ipd_gaussian_left_manifest.py'
 
 CONDITIONS = ("IPD_Gaussian", "Uniform")
 VIEW_FIELDS = [

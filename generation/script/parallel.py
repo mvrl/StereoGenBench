@@ -1,6 +1,4 @@
 import unreal
-
-# ================= 配置区 =================
 CAMERA_NAMES = [
     "Local_Cam_L",
     "Local_Cam_R_1",
@@ -14,8 +12,6 @@ PRESET_PATH = "/Game/settings_with_depth.settings_with_depth"
 
 # 强制写死你的物理硬盘根目录（保证100%存到这里，避免盲盒）
 OUTPUT_ROOT = "./_workspace/Output/"
-# ==========================================
-
 # 1. 检查并获取当前打开的主 Sequence
 seq = unreal.LevelSequenceEditorBlueprintLibrary.get_current_level_sequence()
 if not seq:

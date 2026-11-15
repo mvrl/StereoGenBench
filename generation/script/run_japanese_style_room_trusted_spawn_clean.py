@@ -23,21 +23,7 @@ JAPANESE_STYLE_ROOM_SPAWN_LOCATIONS_CM = (
 )
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
-
-
-def _env_str(name: str, default: str) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return str(default)
-    return str(raw_value).strip() or str(default)
+from launch_config import _env_int, _env_str
 
 
 def _default_output_dir_for_mode(baseline_mode: str) -> str:

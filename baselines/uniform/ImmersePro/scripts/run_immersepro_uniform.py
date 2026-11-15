@@ -13,6 +13,8 @@ import tempfile
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
+
 import cv2
 import numpy as np
 import torch
@@ -20,23 +22,12 @@ import torch.nn.functional as F
 import torchvision
 
 
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/ImmersePro"
-)
-DEFAULT_MANIFEST = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-)
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/ImmersePro'
+DEFAULT_MANIFEST = WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "ImmerseProOfficial"
-DEFAULT_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/OpenSourceStereoModels/repos/ImmersePro"
-)
+DEFAULT_REPO = WORKSPACE / 'third_party/ImmersePro'
 DEFAULT_CONFIG = DEFAULT_REPO / "configs" / "inference.json"
-DEFAULT_WEIGHTS = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/OpenSourceStereoModels/"
-    "weights/immersepro/hf/immersepro_model_inference"
-)
+DEFAULT_WEIGHTS = WORKSPACE / 'checkpoints/immersepro/hf/immersepro_model_inference'
 
 
 def load_manifest(path: Path) -> list[dict[str, str]]:

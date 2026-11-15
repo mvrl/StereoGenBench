@@ -19,9 +19,10 @@ import av
 import cv2
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1] / "M2SVid_code"
-sys.path.insert(0, str(REPO))
-from m2svid.warping.warping import scatter_image  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "m2svid_overlay/data_preprocess"))
+from sgb_video_io import mp4_ok, write_mp4
+
+REPO = Path(os.environ.get("M2SVID_ROOT", Path(__file__).resolve().parents[3] / "third_party/M2SVid"))
 
 
 def read_frames(path: Path, nframes: int, size: int) -> np.ndarray:
@@ -39,45 +40,6 @@ def read_frames(path: Path, nframes: int, size: int) -> np.ndarray:
     return np.stack(frames)
 
 
-def write_mp4(frames: np.ndarray, path: Path, fps: int, is_mask: bool = False) -> None:
-    """Atomically write visually lossless RGB/mp4; masks retain 0/255 semantics."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if is_mask and frames.ndim == 3:
-        frames = np.repeat(frames[..., None], 3, axis=3)
-    if frames.dtype != np.uint8 or frames.ndim != 4 or frames.shape[-1] != 3:
-        raise ValueError(f"Expected uint8 (T,H,W,3), got {frames.shape} {frames.dtype}")
-    tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
-    try:
-        # The temporary name intentionally does not end in .mp4; tell PyAV the
-        # muxer explicitly instead of relying on a filename extension.
-        container = av.open(str(tmp), mode="w", format="mp4")
-        stream = container.add_stream("libx264", rate=fps)
-        stream.width, stream.height = frames.shape[2], frames.shape[1]
-        stream.pix_fmt = "yuv420p"
-        stream.options = {"crf": "0" if is_mask else "12"}
-        for frame in frames:
-            vf = av.VideoFrame.from_ndarray(np.ascontiguousarray(frame), format="rgb24")
-            for packet in stream.encode(vf):
-                container.mux(packet)
-        for packet in stream.encode():
-            container.mux(packet)
-        container.close()
-        os.replace(tmp, path)
-    except BaseException:
-        tmp.unlink(missing_ok=True)
-        raise
-
-
-def mp4_ok(path: Path) -> bool:
-    try:
-        container = av.open(str(path))
-        ok = bool(container.streams.video)
-        container.close()
-        return ok
-    except Exception:  # noqa: BLE001
-        return False
-
-
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--phase1", type=Path, required=True, help=".../sim2real_eval/SVD or Argoverse")
@@ -86,6 +48,9 @@ def main() -> None:
     p.add_argument("--size", type=int, default=512)
     p.add_argument("--fps", type=int, default=5)
     args = p.parse_args()
+
+    sys.path.insert(0, str(REPO))
+    from m2svid.warping.warping import scatter_image
 
     rows = list(csv.DictReader((args.phase1 / "selection.csv").open()))
     if not rows:

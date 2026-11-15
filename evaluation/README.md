@@ -1,15 +1,15 @@
-# StereoGenBench Basic Evaluation Artifact
+# Evaluation
 
 Release: `v20260727_01`.
 
-This anonymous artifact packages the basic StereoGenBench evaluator, explicit
+This directory contains the basic StereoGenBench evaluator, explicit
 metric contracts, tests, and a deterministic manifest for the current public
 dataset release.
 
 Related resources:
 
 - Companion generation/loading artifact:
-  [anonymous generation/loading endpoint](https://anonymous.4open.science/r/submission-artifact-2026a-4B74/README.md)
+  [generation and loading tools](../generation/README.md)
 - Dataset: https://huggingface.co/datasets/stereo-dataset/stereo-dataset
 
 ## Provenance boundary
@@ -130,6 +130,6 @@ TorchScript I3D model for FVD. These assets are not bundled.
 
 ## Licensing
 
-Authored source code is MIT-licensed; see `LICENSE`. The referenced rendered
-dataset and metadata are covered by `DATASET_LICENSE.md`; dataset media are not
+Authored source code is MIT-licensed; see `../LICENSE`. The referenced rendered
+dataset and metadata are covered by `../DATASET_LICENSE.md`; dataset media are not
 included in this artifact.

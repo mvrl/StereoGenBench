@@ -14,7 +14,7 @@ import numpy as np
 SCRIPT_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = SCRIPT_DIR.parents[1]
 sys.path.insert(0, str(SCRIPT_DIR))
-sys.path.insert(0, str(REPO_ROOT / "release_candidate"))
+sys.path.insert(0, str(REPO_ROOT / "generation"))
 
 from g0_geometry import strict_zerostereo_warp_image
 from prepare_g0_frame_inputs import (

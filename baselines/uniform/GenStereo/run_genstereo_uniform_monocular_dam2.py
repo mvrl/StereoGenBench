@@ -11,21 +11,18 @@ import sys
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[3]))
+
 import cv2
 import numpy as np
 import torch
 from PIL import Image, ImageOps
 from torchvision.transforms.functional import to_pil_image
 
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo"
-)
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/GenStereo'
 DEFAULT_MANIFEST = WORK_ROOT / "manifests" / "uniform_left_right_views.csv"
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "GenStereoMonocularDAM2Scale015"
-GENSTEREO_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/MetricSVG/GenStereo/GenStereo"
-)
+GENSTEREO_REPO = WORKSPACE / 'third_party/GenStereo'
 GENSTEREO_CHECKPOINTS = GENSTEREO_REPO / "checkpoints"
 INFER_SIZE = 768
 

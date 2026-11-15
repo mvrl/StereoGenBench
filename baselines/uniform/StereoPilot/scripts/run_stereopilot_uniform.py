@@ -11,23 +11,16 @@ import sys
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
+
 import cv2
 import numpy as np
 import torch
 import toml
 
-REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/"
-    "OpenSourceStereoModels/repos/StereoPilot"
-)
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/StereoPilot"
-)
-DEFAULT_MANIFEST = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-)
+REPO = WORKSPACE / 'third_party/StereoPilot'
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/StereoPilot'
+DEFAULT_MANIFEST = WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
 DEFAULT_CONFIG = WORK_ROOT / "configs" / "stereopilot_local.toml"
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "StereoPilot"
 DTYPE_MAP = {

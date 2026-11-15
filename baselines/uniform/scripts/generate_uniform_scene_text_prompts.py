@@ -12,6 +12,8 @@ import sys
 import time
 from collections import OrderedDict
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[3]))
 from typing import Any
 
 import decord
@@ -20,8 +22,7 @@ from transformers import AutoModelForCausalLM, AutoProcessor
 
 
 DEFAULT_MANIFEST = (
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
+    str(WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv')
 )
 
 

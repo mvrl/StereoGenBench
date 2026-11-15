@@ -34,14 +34,7 @@ def _env_bool(name: str, default: bool) -> bool:
     return bool(default)
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
+from launch_config import _env_int, _env_str
 
 
 def _env_optional_int(name: str, default):
@@ -62,13 +55,6 @@ def _env_float(name: str, default: float) -> float:
         return float(str(raw_value).strip())
     except Exception:
         return float(default)
-
-
-def _env_str(name: str, default: str) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return str(default)
-    return str(raw_value).strip() or str(default)
 
 
 def _env_list(name: str, default, *, path_list: bool = False):

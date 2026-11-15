@@ -11,6 +11,8 @@ import socket
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[2]))
 from typing import Any
 
 import cv2
@@ -21,9 +23,9 @@ from scipy import linalg
 from torchvision import transforms
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_OUTPUT_ROOT = ROOT / "benchmark_model_evaluation/image_models/evaluation/stereo_video_fvd_i3d_v1_current"
-DEFAULT_I3D_CACHE_DIR = ROOT / "projects/ECCV/EVAL/pretrained_models"
+ROOT = WORKSPACE
+DEFAULT_OUTPUT_ROOT = ROOT / 'runs/baselines/evaluation/stereo_video_fvd_i3d_v1_current'
+DEFAULT_I3D_CACHE_DIR = ROOT / 'checkpoints/i3d'
 
 
 @dataclass

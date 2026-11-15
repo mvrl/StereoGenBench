@@ -14,6 +14,8 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[2]))
 from typing import Any
 
 import cv2
@@ -25,13 +27,13 @@ from torchvision.models import Inception_V3_Weights, inception_v3
 from torchvision.models.feature_extraction import create_feature_extractor
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
+ROOT = WORKSPACE
 DATASETS = {
-    "stereo4d": ROOT / "datasets/stereo_video/Stereo4D_EVAL",
-    "argoverse": ROOT / "datasets/stereo_video/Argoverse_eval",
+    "stereo4d": ROOT / 'data/stereo_video/Stereo4D_EVAL',
+    "argoverse": ROOT / 'data/stereo_video/Argoverse_eval',
 }
-METRICS_SCRIPT = ROOT / "projects/Ice_temp/MetricSVG/metricSVG/eval_stereo_metrics.py"
-OUT_DIR = ROOT / "benchmark_model_evaluation/image_models/evaluation/svg_metric3d_20260509"
+METRICS_SCRIPT = ROOT / 'third_party/MetricSVG/eval_stereo_metrics.py'
+OUT_DIR = ROOT / 'runs/baselines/evaluation/svg_metric3d_20260509'
 
 IMAGENET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 IMAGENET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)

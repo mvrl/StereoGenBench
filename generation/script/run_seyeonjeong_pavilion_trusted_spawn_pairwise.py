@@ -30,21 +30,7 @@ POSITION_QUANTIZATION_CM = 50.0
 YAW_QUANTIZATION_DEG = 15.0
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
-
-
-def _env_str(name: str, default: str) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return str(default)
-    return str(raw_value).strip() or str(default)
+from launch_config import _env_int, _env_str
 
 
 def _signed_bucket(bucket_value: int) -> str:

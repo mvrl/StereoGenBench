@@ -120,7 +120,7 @@ def _require_av():
         import av
     except ImportError as exc:  # pragma: no cover - depends on user environment
         raise ImportError(
-            "Reading StereoGenBench MKV files requires PyAV. Install it with "
+            "Reading StereoGenBench videos requires PyAV. Install it with "
             "`python -m pip install av`."
         ) from exc
     return av

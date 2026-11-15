@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import math
 import os
@@ -20,12 +19,7 @@ from pathlib import Path
 METHOD_TASKS = {"GenStereo": 0, "ZeroStereo": 1}
 
 
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from analysis_core import file_sha256
 
 
 def require_hash(path: Path, expected: str) -> str:

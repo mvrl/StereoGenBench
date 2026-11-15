@@ -17,6 +17,8 @@ import types
 from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from typing import Any
 
 import cv2
@@ -24,23 +26,20 @@ import numpy as np
 import torch
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-DEFAULT_REPO = ROOT / "projects/Ice_temp/OpenSourceStereoModels/repos/StereoCrafter-Zero"
+ROOT = WORKSPACE
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
+DEFAULT_REPO = ROOT / 'third_party/StereoCrafter-Zero'
 DEFAULT_OUTPUT_ROOT = (
     ROOT
-    / "benchmark_model_evaluation/image_models/uniform/StereoCrafter-Zero/predictions/"
-    "StereoCrafterZeroSingleFrame1024DepthCrafter"
+    / 'runs/baselines/uniform/StereoCrafter-Zero/predictions/StereoCrafterZeroSingleFrame1024DepthCrafter'
 )
 DEFAULT_WORK_ROOT = (
     ROOT
-    / "benchmark_model_evaluation/image_models/uniform/StereoCrafter-Zero/work/"
-    "StereoCrafterZeroSingleFrame1024DepthCrafter"
+    / 'runs/baselines/uniform/StereoCrafter-Zero/work/StereoCrafterZeroSingleFrame1024DepthCrafter'
 )
 DEFAULT_STATUS = (
     ROOT
-    / "benchmark_model_evaluation/image_models/uniform/StereoCrafter-Zero/logs/"
-    "stereocrafter_zero/status_single_frame_depthcrafter.jsonl"
+    / 'runs/baselines/uniform/StereoCrafter-Zero/logs/stereocrafter_zero/status_single_frame_depthcrafter.jsonl'
 )
 
 

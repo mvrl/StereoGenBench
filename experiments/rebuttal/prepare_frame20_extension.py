@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -34,12 +33,7 @@ REQUIRED_MANIFEST_COLUMNS = {
 PAIR_VARIANT_COLUMNS = {"sample_id", "frame_index"}
 
 
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from analysis_core import file_sha256
 
 
 def _validate_sha256(value: str, label: str) -> str:

@@ -10,18 +10,20 @@ import subprocess
 import time
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[3]))
 from typing import Any
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DATASET_ROOT = ROOT / "datasets/stereo_benchmark"
+ROOT = WORKSPACE
+DATASET_ROOT = ROOT / 'data/stereo_benchmark'
 SOURCE_ROOT = DATASET_ROOT / "MapUnseenInTrain"
 STANDARD_ROOT = DATASET_ROOT / "StereoGenBench_unseen"
-WORK_ROOT = ROOT / "benchmark_model_evaluation/image_models/unseen"
+WORK_ROOT = ROOT / 'runs/baselines/unseen'
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "GenStereo"
 BASE_PREP_SCRIPT = (
     ROOT
-    / "benchmark_model_evaluation/image_models/IPD_gaussian/scripts/prepare_ipd_gaussian_left_manifest.py"
+    / 'baselines/IPD_gaussian/scripts/prepare_ipd_gaussian_left_manifest.py'
 )
 CONDITIONS = ("IPD_Gaussian", "Uniform")
 CAMERA_INDICES = range(6)

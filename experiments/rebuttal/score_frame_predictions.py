@@ -37,7 +37,7 @@ from dataset_path_map import load_path_map, resolve_mapped_path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-METRIC_DIR = REPO_ROOT / "release_candidate" / "evaluation" / "metrics"
+METRIC_DIR = REPO_ROOT / "evaluation" / "metrics"
 if str(METRIC_DIR) not in sys.path:
     sys.path.insert(0, str(METRIC_DIR))
 

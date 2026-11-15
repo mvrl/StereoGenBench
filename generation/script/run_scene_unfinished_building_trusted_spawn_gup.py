@@ -26,14 +26,7 @@ _STATE = {
 }
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
+from launch_config import _env_int
 
 
 def _trusted_priority_is_idle() -> bool:

@@ -1,8 +1,8 @@
-# StereoGenBench Generation and Loading Artifact
+# Generation and scene loading
 
-Release: `v20260727_01`.
+Based on generation release `v20260727_01`; see `../docs/SOURCES.md`.
 
-This anonymous artifact contains the Unreal Engine production pipeline used to
+This directory contains the Unreal Engine production pipeline used to
 generate the released six-camera stereo-video dataset, together with a tested
 Python loader for RGB, metric depth, and camera poses.
 
@@ -10,7 +10,7 @@ Related resources:
 
 - Dataset: https://huggingface.co/datasets/stereo-dataset/stereo-dataset
 - Companion basic-evaluation artifact:
-  [anonymous basic-evaluation endpoint](https://anonymous.4open.science/r/submission-artifact-evaluation-2026a-50B9/README.md)
+  [evaluation tools](../evaluation/README.md)
 
 ## Scope boundary
 
@@ -62,7 +62,7 @@ raw Movie Render Queue frame folders.
 ## Load RGB, metric depth, and poses
 
 The frame-index-aligned loader is under
-[`stereogenbench_io/`](stereogenbench_io/). From the repository root:
+[`stereogenbench_io/`](stereogenbench_io/). From this `generation/` directory:
 
 ```bash
 python -m pip install .

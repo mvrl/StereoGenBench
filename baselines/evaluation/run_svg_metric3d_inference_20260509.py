@@ -15,19 +15,21 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[2]))
+
 import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-SVG_ROOT = ROOT / "projects/Ice_temp/MetricSVG/SVG/Stereoscopic-Video-Generation-via-Denoising-Frame-Matrix"
-ZEROSCOPE = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/svg/zeroscope_v2_576w"
+ROOT = WORKSPACE
+SVG_ROOT = ROOT / 'third_party/SVG'
+ZEROSCOPE = ROOT / 'checkpoints/svg/zeroscope_v2_576w'
 
 DATASETS = {
-    "stereo4d": ROOT / "datasets/stereo_video/Stereo4D_EVAL",
-    "argoverse": ROOT / "datasets/stereo_video/Argoverse_eval",
+    "stereo4d": ROOT / 'data/stereo_video/Stereo4D_EVAL',
+    "argoverse": ROOT / 'data/stereo_video/Argoverse_eval',
 }
 
 IMAGENET_MEAN = torch.tensor([123.675, 116.28, 103.53], dtype=torch.float32)[:, None, None]

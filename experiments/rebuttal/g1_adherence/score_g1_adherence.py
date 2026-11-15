@@ -17,7 +17,7 @@ if str(PARENT_DIR) not in sys.path:
     sys.path.insert(0, str(PARENT_DIR))
 
 REPO_ROOT = SCRIPT_DIR.parents[2]
-METRIC_DIR = REPO_ROOT / "release_candidate" / "evaluation" / "metrics"
+METRIC_DIR = REPO_ROOT / "evaluation" / "metrics"
 if str(METRIC_DIR) not in sys.path:
     sys.path.insert(0, str(METRIC_DIR))
 

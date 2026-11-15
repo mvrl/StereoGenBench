@@ -1,0 +1,172 @@
+{
+  "bootstrap_iterations": 5000,
+  "expected_cells": [
+    {
+      "method": "GenStereo",
+      "variant": "scorer_416x240"
+    },
+    {
+      "method": "ZeroStereo",
+      "variant": "scorer_416x240"
+    },
+    {
+      "method": "GenStereo",
+      "variant": "scorer_624x360"
+    },
+    {
+      "method": "ZeroStereo",
+      "variant": "scorer_624x360"
+    },
+    {
+      "method": "GenStereo",
+      "variant": "scorer_832x480"
+    },
+    {
+      "method": "ZeroStereo",
+      "variant": "scorer_832x480"
+    }
+  ],
+  "experiment_id": "EXP-RES-SCORER-01",
+  "families": {
+    "psnr_grid_primary": {
+      "alpha": 0.05,
+      "multiplicity": "bonferroni"
+    },
+    "ssim_grid_primary": {
+      "alpha": 0.05,
+      "multiplicity": "bonferroni"
+    }
+  },
+  "metrics": {
+    "psnr": {
+      "higher_is_better": true,
+      "unit": "dB"
+    },
+    "ssim": {
+      "higher_is_better": true,
+      "unit": "unitless"
+    }
+  },
+  "minimum_common_scenes": 281,
+  "minimum_coverage": 1.0,
+  "minimum_scene_coverage": 1.0,
+  "primary_contrasts": [
+    {
+      "candidate_variant": "scorer_416x240",
+      "equivalence_margin": 0.5,
+      "equivalence_unit": "dB",
+      "family": "psnr_grid_primary",
+      "id": "psnr_genstereo_vs_zerostereo_832_vs_416",
+      "method_a": "GenStereo",
+      "method_b": "ZeroStereo",
+      "metric": "psnr",
+      "reference_variant": "scorer_832x480"
+    },
+    {
+      "candidate_variant": "scorer_624x360",
+      "equivalence_margin": 0.5,
+      "equivalence_unit": "dB",
+      "family": "psnr_grid_primary",
+      "id": "psnr_genstereo_vs_zerostereo_832_vs_624",
+      "method_a": "GenStereo",
+      "method_b": "ZeroStereo",
+      "metric": "psnr",
+      "reference_variant": "scorer_832x480"
+    },
+    {
+      "candidate_variant": "scorer_416x240",
+      "equivalence_margin": 0.005,
+      "equivalence_unit": "unitless",
+      "family": "ssim_grid_primary",
+      "id": "ssim_genstereo_vs_zerostereo_832_vs_416",
+      "method_a": "GenStereo",
+      "method_b": "ZeroStereo",
+      "metric": "ssim",
+      "reference_variant": "scorer_832x480"
+    },
+    {
+      "candidate_variant": "scorer_624x360",
+      "equivalence_margin": 0.005,
+      "equivalence_unit": "unitless",
+      "family": "ssim_grid_primary",
+      "id": "ssim_genstereo_vs_zerostereo_832_vs_624",
+      "method_a": "GenStereo",
+      "method_b": "ZeroStereo",
+      "metric": "ssim",
+      "reference_variant": "scorer_832x480"
+    }
+  ],
+  "ranking_methods": [
+    "GenStereo",
+    "ZeroStereo"
+  ],
+  "reference_variant": "scorer_832x480",
+  "schema_version": "stereogenbench-resolution-plan-v1",
+  "seed": 20260728,
+  "study_scope": "evaluator_grid_only",
+  "variants": {
+    "scorer_416x240": {
+      "applicable_methods": [
+        "GenStereo",
+        "ZeroStereo"
+      ],
+      "input": {
+        "policy": "reuse exact frozen release-native prediction artifact"
+      },
+      "native_output": {
+        "policy": "reuse exact prediction bytes and decoded RGB"
+      },
+      "preprocess": {
+        "policy": "no inference or artifact modification before scoring"
+      },
+      "scope": "shared_ranking",
+      "scoring_grid": {
+        "height": 240,
+        "interpolation": "OpenCV INTER_CUBIC independently on prediction and exact target",
+        "width": 416
+      }
+    },
+    "scorer_624x360": {
+      "applicable_methods": [
+        "GenStereo",
+        "ZeroStereo"
+      ],
+      "input": {
+        "policy": "reuse exact frozen release-native prediction artifact"
+      },
+      "native_output": {
+        "policy": "reuse exact prediction bytes and decoded RGB"
+      },
+      "preprocess": {
+        "policy": "no inference or artifact modification before scoring"
+      },
+      "scope": "shared_ranking",
+      "scoring_grid": {
+        "height": 360,
+        "interpolation": "OpenCV INTER_CUBIC independently on prediction and exact target",
+        "width": 624
+      }
+    },
+    "scorer_832x480": {
+      "applicable_methods": [
+        "GenStereo",
+        "ZeroStereo"
+      ],
+      "input": {
+        "policy": "reuse exact frozen release-native prediction artifact"
+      },
+      "native_output": {
+        "policy": "reuse exact prediction bytes and decoded RGB"
+      },
+      "preprocess": {
+        "policy": "no inference or artifact modification before scoring"
+      },
+      "scope": "shared_ranking",
+      "scoring_grid": {
+        "height": 480,
+        "interpolation": "OpenCV INTER_CUBIC independently on prediction and exact target",
+        "width": 832
+      }
+    }
+  }
+}

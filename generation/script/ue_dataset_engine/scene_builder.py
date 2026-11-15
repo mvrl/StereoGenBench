@@ -2502,8 +2502,6 @@ def spawn_character(
 
             _apply_preview_animation_pose(mesh_component, compatible_animation, 0.0)
             focus_point = _compute_focus_point(actor)
-
-            # --- diagnostic: final character state before sequence build ---
             _diag_landmarks = _extract_pose_landmarks(mesh_component)
             _diag_loc = actor.get_actor_location()
             _diag_rot = actor.get_actor_rotation()
@@ -2701,10 +2699,6 @@ def _configure_spawned_actor_runtime_state(actor) -> None:
             movement_component.set_editor_property("gravity_scale", 0.0)
         except Exception:
             pass
-
-
-# ---------- empty PhysicsAsset management ----------
-
 _empty_physics_asset_cache = None
 
 
@@ -2768,11 +2762,6 @@ def _restore_mesh_physics_asset_if_cleared(skeletal_mesh, results: dict) -> None
                 pass
 
     results["mesh_pa_restore"] = "skipped(no candidate found)"
-
-
-# ---------- end empty PhysicsAsset management ----------
-
-
 def _disable_mesh_component_physics(mesh_component, skeletal_mesh=None) -> None:
     """Aggressively disable every physics path on a SkeletalMeshComponent.
 

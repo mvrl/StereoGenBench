@@ -7,14 +7,14 @@ data:
     eval_kwargs: {}
     common_kwargs:
       split: test
-      metadata_path: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/SVD/subsets/test.json
+      metadata_path: data/sim2real/m2svid_eval/SVD/subsets/test.json
       spatial_transform_type: resize_center_crop
       fps: 5
       frame_number: 16
       resolution: [512, 512]
-      data_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/SVD
-      reprojected_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/SVD/reprojected
-      mask_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/sim2real_eval/m2svid_eval/SVD/reprojected_mask
+      data_root: data/sim2real/m2svid_eval/SVD
+      reprojected_root: data/sim2real/m2svid_eval/SVD/reprojected
+      mask_root: data/sim2real/m2svid_eval/SVD/reprojected_mask
       reprojected_closing_holes_kernel: 11
       left_condition_view: true
       return_reprojected: true

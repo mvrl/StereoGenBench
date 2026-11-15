@@ -48,18 +48,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def clean_float(value: Any) -> float | None:
-    if value is None:
-        return None
-    if isinstance(value, str) and value == "inf":
-        return float("inf")
-    try:
-        out = float(value)
-    except (TypeError, ValueError):
-        return None
-    if math.isnan(out):
-        return None
-    return out
+from table_utils import clean_float, fmt
 
 
 def finite_stats(values: list[Any]) -> dict[str, float | int | None]:
@@ -106,15 +95,6 @@ def discover_variants(root: Path) -> list[tuple[str, str, Path]]:
                 continue
             variants.append((model_dir.name, variant_dir.name, variant_dir))
     return variants
-
-
-def fmt(value: Any, digits: int = 4) -> str:
-    if value is None:
-        return "-"
-    try:
-        return f"{float(value):.{digits}f}"
-    except (TypeError, ValueError):
-        return str(value)
 
 
 def main() -> int:

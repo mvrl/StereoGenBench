@@ -1,27 +1,9 @@
-"""
-StereoGenBench -> M2SVid training quads (left / right / reprojected / mask).
+"""Prepare M2SVid left/right/reprojected/mask training videos.
 
-M2SVid trains on four folders (see m2svid.data.datasets.Stereo4dDataset):
-    left_rectified/{id}-left_rectified.mp4
-    right_rectified/{id}-right_rectified.mp4
-    reprojected/{id}.mp4
-    reprojected_mask/{id}.mp4      (mask_root)
-plus a subsets/{split}.json list of ids.
-
-StereoGenBench's rig is already a rectified lateral array with GT metric depth,
-so we skip rectification/stereo-matching entirely:
-  * left_rectified / right_rectified  -> symlink the raw cam_L / cam_R RGB mp4
-  * reprojected / mask                -> forward-splat cam_L with PHYSICALLY EXACT
-                                         disparity  d_px = fx_px * B_m / z_m
-                                         through M2SVid's own `scatter_image`.
-
-Depth codec (verified): ffv1/gray16le/1280x1280, log-compressed uint16
-    q==0 -> invalid(NaN); q>=1 -> z = exp((q-1)/65534*(ln5000-ln0.1)+ln0.1) [m]
-
-Usage:
-    python stereogenbench_prepare.py smoke  --scene_dir <scene> [--pairs 0-1,0-5]
-    python stereogenbench_prepare.py build  --src_root <train_root> --out_root <out>
-                                            [--pair_mode narrow_wide] [--limit N] [--val_frac 0.05]
+RGB inputs come from the rectified StereoGenBench camera array. Forward splats
+use calibrated disparity ``fx_px * baseline_m / depth_m`` and M2SVid's
+``scatter_image``. Depth is decoded from the released logarithmic uint16 codec.
+Run ``--help`` for the build, smoke, and finalize commands.
 """
 from __future__ import annotations
 
@@ -36,11 +18,11 @@ import numpy as np
 import av
 import cv2
 
+from sgb_video_io import mp4_ok as _mp4_ok, write_mp4
+
 _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO))
 from m2svid.warping.warping import scatter_image  # noqa: E402
-
-# --- StereoGenBench log-mkv depth codec -------------------------------------
 LOG_LEVELS = 65534.0
 LOG_MIN_M, LOG_MAX_M = 0.1, 5000.0
 _LN_LO, _LN_HI = np.log(LOG_MIN_M), np.log(LOG_MAX_M)
@@ -64,51 +46,6 @@ def read_rgb(path: Path) -> np.ndarray:
         for f in c.decode(video=0):
             frames.append(f.to_ndarray(format="rgb24"))
     return np.stack(frames, axis=0)
-
-
-def _mp4_ok(path: Path) -> bool:
-    """True iff the mp4 opens and has a video stream (i.e. write reached container.close()
-    -> moov atom present). A task killed mid-write leaves no moov -> av.open fails -> False,
-    so the resume-skip regenerates it instead of trusting a truncated file."""
-    try:
-        c = av.open(str(path))
-        ok = len(c.streams.video) > 0
-        c.close()
-        return ok
-    except Exception:  # noqa: BLE001
-        return False
-
-
-def write_mp4(frames: np.ndarray, path: Path, fps: int, is_mask: bool = False):
-    """frames: (T,H,W,3) uint8, or (T,H,W) uint8 when is_mask.
-    Atomic: encode to a per-pid .tmp then os.replace onto the final path, so a killed
-    write (incl. SIGTERM from scancel/preemption) can never leave a truncated final file."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if is_mask and frames.ndim == 3:
-        frames = np.repeat(frames[..., None], 3, axis=3)
-    T, H, W = frames.shape[:3]
-    tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
-    try:
-        container = av.open(str(tmp), mode="w")
-        stream = container.add_stream("libx264", rate=fps)
-        stream.width, stream.height = W, H
-        stream.pix_fmt = "yuv420p"
-        # near-lossless for masks (binary edges), visually lossless for reprojected
-        stream.options = {"crf": "0" if is_mask else "12"}
-        for t in range(T):
-            vf = av.VideoFrame.from_ndarray(np.ascontiguousarray(frames[t]), format="rgb24")
-            for pkt in stream.encode(vf):
-                container.mux(pkt)
-        for pkt in stream.encode():
-            container.mux(pkt)
-        container.close()
-        os.replace(tmp, path)  # atomic swap onto the real path
-    except BaseException:
-        try:
-            tmp.unlink()
-        except FileNotFoundError:
-            pass
-        raise
 
 
 def fx_px_from_intrinsics(bj: dict, width: int) -> float:
@@ -288,9 +225,6 @@ def finalize(out_root: Path, val_frac: float):
         all_ids += json.loads(f.read_text())
     print(f"finalize: {len(shard_files)} shard files, {len(all_ids)} ids", flush=True)
     _split_and_write(all_ids, out_root, val_frac, "FINALIZE")
-
-
-# ---------------------------------------------------------------------------
 def smoke(scene_dir: Path, pairs, frame_idx: int, out_dir: Path):
     bj = json.loads((scene_dir / "baseline.json").read_text())
     out_dir.mkdir(parents=True, exist_ok=True)

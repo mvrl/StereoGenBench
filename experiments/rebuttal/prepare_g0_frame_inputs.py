@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import math
 import os
@@ -24,7 +23,7 @@ from dataset_path_map import load_path_map, resolve_mapped_path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-RELEASE_CANDIDATE = REPO_ROOT / "release_candidate"
+RELEASE_CANDIDATE = REPO_ROOT / "generation"
 if str(RELEASE_CANDIDATE) not in sys.path:
     sys.path.insert(0, str(RELEASE_CANDIDATE))
 
@@ -54,12 +53,7 @@ REQUIRED_COLUMNS = {
 SAMPLE_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from analysis_core import file_sha256
 
 
 def _require_sha256(path: Path, expected: str) -> str:

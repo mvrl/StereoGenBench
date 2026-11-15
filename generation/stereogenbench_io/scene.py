@@ -9,7 +9,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from .depth import DecodedDepthFrame, read_depth_frame
+from .depth import DecodedDepthFrame, read_depth_frame, _require_av
 
 
 @dataclass(frozen=True)
@@ -32,23 +32,10 @@ class SceneFrame:
 
 
 def _read_json_object(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        raise FileNotFoundError(f"Required scene metadata does not exist: {path}")
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise ValueError(f"Expected a JSON object in {path}.")
     return payload
-
-
-def _require_av():
-    try:
-        import av
-    except ImportError as exc:  # pragma: no cover - depends on user environment
-        raise ImportError(
-            "Reading StereoGenBench RGB videos requires PyAV. Install it with "
-            "`python -m pip install av`."
-        ) from exc
-    return av
 
 
 def _read_rgb_frame(path: Path, ordinal: int) -> np.ndarray:

@@ -9,6 +9,8 @@ import socket
 import subprocess
 import time
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from typing import Any
 
 import cv2
@@ -16,12 +18,12 @@ import numpy as np
 import yaml
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-WORK_ROOT = ROOT / "benchmark_model_evaluation/image_models/uniform/ThreeDPhotography"
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
+ROOT = WORKSPACE
+WORK_ROOT = ROOT / 'runs/baselines/uniform/ThreeDPhotography'
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions/ThreeDPhotographySingleFrame"
 DEFAULT_WORK_ROOT = WORK_ROOT / "work/ThreeDPhotographySingleFrame"
-PHOTO_REPO = ROOT / "projects/Ice_temp/OpenSourceStereoModels/repos/3d-photo-inpainting"
+PHOTO_REPO = ROOT / 'third_party/3d-photo-inpainting'
 BASE_CONFIG = PHOTO_REPO / "argument.yml"
 DEPTH_RAW_MAX = 65535.0
 

@@ -15,6 +15,8 @@ import time
 from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from typing import Any
 
 import cv2
@@ -28,22 +30,22 @@ from torchvision.transforms import Compose
 from torchvision.transforms.functional import pil_to_tensor
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-DEFAULT_REPO = ROOT / "projects/Ice_temp/OpenSourceStereoModels/repos/Mono2Stereo"
+ROOT = WORKSPACE
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
+DEFAULT_REPO = ROOT / 'third_party/Mono2Stereo'
 DEFAULT_BASE_MODEL = str(
     ROOT
-    / "projects/Ice_temp/OpenSourceStereoModels/weights/stereodiffusion/stable-diffusion-2-1/v2-1_768-ema-pruned.ckpt"
+    / 'checkpoints/stereodiffusion/stable-diffusion-2-1/v2-1_768-ema-pruned.ckpt'
 )
 DEFAULT_ORIGINAL_CONFIG = str(
     ROOT
-    / "projects/Ice_temp/OpenSourceStereoModels/repos/StereoDiffusion/stablediffusion/configs/stable-diffusion/v2-inference-v.yaml"
+    / 'third_party/StereoDiffusion/stablediffusion/configs/stable-diffusion/v2-inference-v.yaml'
 )
-DEFAULT_WEIGHTS = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/mono2stereo/Mono2Stereo/mono2stereo.ckpt"
-DEFAULT_DEPTH_WEIGHTS = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/mono2stereo/depth_anything_v2_small/depth_anything_v2_vits.pth"
-DEFAULT_OUT = ROOT / "benchmark_model_evaluation/image_models/uniform/Mono2Stereo/predictions/Mono2StereoMonocularOfficial"
-DEFAULT_WORK = ROOT / "benchmark_model_evaluation/image_models/uniform/Mono2Stereo/work/Mono2StereoMonocularOfficial"
-DEFAULT_LOG = ROOT / "benchmark_model_evaluation/image_models/uniform/Mono2Stereo/logs/mono2stereo/status_monocular_official.jsonl"
+DEFAULT_WEIGHTS = ROOT / 'checkpoints/mono2stereo/Mono2Stereo/mono2stereo.ckpt'
+DEFAULT_DEPTH_WEIGHTS = ROOT / 'checkpoints/mono2stereo/depth_anything_v2_small/depth_anything_v2_vits.pth'
+DEFAULT_OUT = ROOT / 'runs/baselines/uniform/Mono2Stereo/predictions/Mono2StereoMonocularOfficial'
+DEFAULT_WORK = ROOT / 'runs/baselines/uniform/Mono2Stereo/work/Mono2StereoMonocularOfficial'
+DEFAULT_LOG = ROOT / 'runs/baselines/uniform/Mono2Stereo/logs/mono2stereo/status_monocular_official.jsonl'
 
 
 def parse_args() -> argparse.Namespace:

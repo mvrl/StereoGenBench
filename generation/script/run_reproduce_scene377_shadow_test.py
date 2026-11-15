@@ -60,14 +60,7 @@ def _env_bool(name: str, default: bool) -> bool:
     return bool(default)
 
 
-def _env_int(name: str, default: int) -> int:
-    raw_value = os.environ.get(name)
-    if raw_value is None or str(raw_value).strip() == "":
-        return int(default)
-    try:
-        return int(str(raw_value).strip())
-    except Exception:
-        return int(default)
+from launch_config import _env_int
 
 
 def _load_json(path: Path) -> dict:

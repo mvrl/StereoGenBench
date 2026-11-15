@@ -12,6 +12,8 @@ import subprocess
 import time
 from fractions import Fraction
 from pathlib import Path
+
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
 from typing import Any
 
 import cv2
@@ -19,14 +21,14 @@ import decord
 import numpy as np
 
 
-ROOT = Path("/storage1/fs1/jacobsn/Active/user_f.qiao")
-DEFAULT_MANIFEST = ROOT / "benchmark_model_evaluation/image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-DEFAULT_REPO = ROOT / "projects/Ice_temp/MetricSVG/SVG/Stereoscopic-Video-Generation-via-Denoising-Frame-Matrix"
-DEFAULT_PYTHON = ROOT / "projects/Ice_temp/OpenSourceStereoModels/conda_envs/osstereo_svg/bin/python"
-DEFAULT_MODEL = ROOT / "projects/Ice_temp/OpenSourceStereoModels/weights/svg/zeroscope_v2_576w"
-DEFAULT_OUT = ROOT / "benchmark_model_evaluation/image_models/uniform/SVG/predictions/SVGOracleInverseDepth"
-DEFAULT_WORK = ROOT / "benchmark_model_evaluation/image_models/uniform/SVG/work/SVGOracleInverseDepth"
-DEFAULT_LOG = ROOT / "benchmark_model_evaluation/image_models/uniform/SVG/logs/svg/status_oracle_inverse_depth.jsonl"
+ROOT = WORKSPACE
+DEFAULT_MANIFEST = ROOT / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
+DEFAULT_REPO = ROOT / 'third_party/SVG'
+DEFAULT_PYTHON = ROOT / 'environments/osstereo_svg/bin/python'
+DEFAULT_MODEL = ROOT / 'checkpoints/svg/zeroscope_v2_576w'
+DEFAULT_OUT = ROOT / 'runs/baselines/uniform/SVG/predictions/SVGOracleInverseDepth'
+DEFAULT_WORK = ROOT / 'runs/baselines/uniform/SVG/work/SVGOracleInverseDepth'
+DEFAULT_LOG = ROOT / 'runs/baselines/uniform/SVG/logs/svg/status_oracle_inverse_depth.jsonl'
 
 
 def parse_args() -> argparse.Namespace:

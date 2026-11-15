@@ -12,31 +12,19 @@ import subprocess
 import time
 from pathlib import Path
 
+WORKSPACE = Path(os.environ.get("STEREOGENBENCH_WORKSPACE", Path(__file__).resolve().parents[4]))
+
 import cv2
 import numpy as np
 
 
-WORK_ROOT = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/ZeroStereo"
-)
-DEFAULT_MANIFEST = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/benchmark_model_evaluation/"
-    "image_models/uniform/GenStereo/manifests/uniform_left_right_views.csv"
-)
+WORK_ROOT = WORKSPACE / 'runs/baselines/uniform/ZeroStereo'
+DEFAULT_MANIFEST = WORKSPACE / 'runs/baselines/uniform/GenStereo/manifests/uniform_left_right_views.csv'
 DEFAULT_OUTPUT_ROOT = WORK_ROOT / "predictions" / "ZeroStereoOracleGT"
 DEFAULT_WORK_ROOT = WORK_ROOT / "work" / "ZeroStereoOracleGT"
-DEFAULT_REPO = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/OpenSourceStereoModels/repos/ZeroStereo"
-)
-DEFAULT_PYTHON = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/OpenSourceStereoModels/"
-    "conda_envs/osstereo_zerostereo/bin/python"
-)
-DEFAULT_STEREOGEN = Path(
-    "/storage1/fs1/jacobsn/Active/user_f.qiao/projects/Ice_temp/OpenSourceStereoModels/"
-    "weights/zerostereo/StereoGen"
-)
+DEFAULT_REPO = WORKSPACE / 'third_party/ZeroStereo'
+DEFAULT_PYTHON = WORKSPACE / 'environments/osstereo_zerostereo/bin/python'
+DEFAULT_STEREOGEN = WORKSPACE / 'checkpoints/zerostereo/StereoGen'
 
 
 def load_manifest(path: Path) -> list[dict[str, str]]:

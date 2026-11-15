@@ -1,4 +1,4 @@
-# M2SVid trained from SVD-xt on StereoGenBench (pilot ~80 scenes).
+# M2SVid initialized from SVD-XT and trained on StereoGenBench.
 # Data folders (left_rectified/right_rectified/reprojected/reprojected_mask + subsets)
 # are produced by data_preprocess/stereogenbench_prepare.py and match Stereo4dDataset.
 data:
@@ -9,25 +9,25 @@ data:
 
     train_kwargs:
       split: train
-      metadata_path: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/subsets/train.json
+      metadata_path: data/stereogenbench/pilot80/subsets/train.json
       spatial_transform_type: random_resize_crop
       resize_scale: [0.3, 1.0]
       fake_dataset_size: 20000
       use_random_index: true
-      data_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80
-      reprojected_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/reprojected
-      mask_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/reprojected_mask
+      data_root: data/stereogenbench/pilot80
+      reprojected_root: data/stereogenbench/pilot80/reprojected
+      mask_root: data/stereogenbench/pilot80/reprojected_mask
       fps: [5, 30]
       frame_number: [4, 16, 25]
       resolution: [[512, 512], [256, 256], [192, 192]]
 
     eval_kwargs:
       split: test
-      metadata_path: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/subsets/val.json
+      metadata_path: data/stereogenbench/pilot80/subsets/val.json
       spatial_transform_type: center_crop
-      data_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80
-      reprojected_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/reprojected
-      mask_root: /storage1/fs1/jacobsn/Active/user_f.qiao/projects/genstereobench/m2svid_data/pilot80/reprojected_mask
+      data_root: data/stereogenbench/pilot80
+      reprojected_root: data/stereogenbench/pilot80/reprojected
+      mask_root: data/stereogenbench/pilot80/reprojected_mask
       fps: 5
       frame_number: 25
       resolution: [512, 512]
