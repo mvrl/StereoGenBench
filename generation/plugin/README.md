@@ -6,6 +6,20 @@ camera rig and clip in one config file, and it renders synchronized RGB and
 metric-depth video for every camera in the pipeline's production layout,
 which `stereogenbench_io.SceneReader` reads.
 
+![Plugin output for two scenes: six cameras, each with an RGB frame and colour-coded depth](figures/release_assets.jpg)
+
+Two scenes rendered by the plugin with six cameras at 1280 x 1280: frame 40 of
+each camera and its depth map (blue near, red far).
+
+```mermaid
+flowchart LR
+    assets["Your Unreal project<br/>maps, characters, animations"] --> run
+    config["Config file<br/>camera rig, clip, spawn points"] --> run["stereogen.py run"]
+    run --> editor["Unreal Editor<br/>places the character, plans the camera path,<br/>renders every camera"]
+    editor --> scenes["Scene folders<br/>RGB video, depth video, camera poses"]
+    scenes --> tools["SceneReader, geometry check,<br/>preview sheet"]
+```
+
 ## Requirements
 
 - Unreal Engine 5.5 on a machine with a GPU. Rendering runs Movie Render Queue
@@ -84,6 +98,11 @@ right axis.
 | `uniform` | Range of each adjacent spacing | [1, 150] |
 | `pairwise_uniform` | Range of the distance between every camera pair; spacings are chosen to balance pair distances across scenes | [10, 200] |
 
+![Four rigs on template content: two, three, four, and six cameras with different baseline modes, frame sizes, and clip lengths](figures/camera_rigs.jpg)
+
+Four configs on Unreal template content. Each row is one scene; the caption
+gives the camera count, baseline mode, frame size, and clip.
+
 ### Spawn points
 
 Each scene places one animated character, and the camera path orbits it. List
@@ -116,6 +135,8 @@ starting from its `PlayerStart`, `TargetPoint`, and `NavMeshBoundsVolume`
 actors. The search suits open ground. In both release environments of the
 verified runs it placed the character on a building roof, so list spawn points
 for interiors and for maps with buildings.
+
+![The same restaurant map with the automatic search, which stands the character on the roof, and with a configured spawn point inside the room](figures/spawn_points.jpg)
 
 ### Advanced settings
 
@@ -166,6 +187,13 @@ from stereogenbench_io import SceneReader
 reader = SceneReader("output/Street/.../scene_000")
 sample = reader.load_frame(camera_index=2, frame_index=40)
 sample.rgb, sample.depth.meters, sample.pose
+```
+
+To look at a few scenes at once, `../tools/preview_sheet.py` draws the sheets
+shown on this page, one row per scene. It needs `Pillow`. From `generation/`:
+
+```bash
+python tools/preview_sheet.py /path/to/scene_000 /path/to/scene_001 --output preview.jpg
 ```
 
 ## How the plugin is built

@@ -175,6 +175,9 @@ Common environment variables implemented by that launcher are:
   - public RGB/depth/pose loader with frame-index alignment
 - `tools/depth_npz_ffv1_roundtrip.py`
   - exact log-depth NPZ-to-FFV1 converter and round-trip validator
+- `tools/preview_sheet.py`
+  - preview image of several scenes: RGB frame and colour-coded depth per
+    camera
 - `docs/depth_format.md` and `docs/geometry_audit.md`
   - release format and geometry audit notes
 - `StereoDataset/Content/Python/run_production_batch.py`
