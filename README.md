@@ -22,9 +22,9 @@ far) of its six synchronized cameras.
 
 Download it from
 [Hugging Face](https://huggingface.co/datasets/stereo-dataset/stereo-dataset).
-The [dataset terms](DATASET_LICENSE.md) apply.
+[dataset terms](DATASET_LICENSE.md).
 
-## What you can do
+## For Developers
 
 | Task | Start here |
 | --- | --- |
