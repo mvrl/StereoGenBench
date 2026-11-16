@@ -1,6 +1,6 @@
 # Rebuttal experiments
 
-The recovered code covers paired-baseline comparisons, model/scorer resolution,
+This directory covers paired-baseline comparisons, model/scorer resolution,
 G0 geometry, G1 camera adherence, and field-of-view-matched distributional metrics.
 
 ## Main workflow
@@ -49,11 +49,11 @@ Use `--lower-is-better` when analyzing an error metric such as LPIPS.
 | `validate_pair_decision.py`, `validate_resolution_decision.py` | Predeclared statistical decision rules |
 | `render_pair_utility_figure.py` | Figure generation from validated paired results |
 
-The scientific validation rules are documented in
-[rebuttal_protocol.md](../../docs/rebuttal_protocol.md). They preserve sample
-matching, units, failure accounting and statistical assumptions.
+The validation rules for sample matching, units, failure accounting and
+statistical assumptions are documented in
+[rebuttal_protocol.md](../../docs/rebuttal_protocol.md).
 
 Cluster templates are in `../../cluster/legacy/`. Per-run manifests,
-predictions, checkpoints and runtime records are external inputs. Historical
-frozen source checksums refer to the original recovered snapshot, not this
-refactored checkout.
+predictions, checkpoints and runtime records are external inputs. Source
+checksums in the frozen experiment records refer to the original snapshot
+described in [SOURCES.md](../../docs/SOURCES.md).

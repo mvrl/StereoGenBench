@@ -4,7 +4,7 @@ This tool is the only supported bridge from the separate GenStereo and
 ZeroStereo scorer artifacts to the single CSV consumed by
 ``analyze_paired_baseline.py``.  It verifies a pre-frozen manifest hash,
 requires exact per-method success/failure accounting, rejects asymmetric
-missingness, and never overwrites an existing output unless explicitly asked.
+missingness, and overwrites an existing output only when asked.
 
 All validation completes before either output artifact is written.  The
 canonical CSV is ordered by frozen-manifest row and then method A/method B.

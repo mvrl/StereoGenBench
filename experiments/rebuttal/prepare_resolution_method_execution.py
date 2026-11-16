@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze the hash-bound execution plan for EXP-RES-METHOD-01 Stage B.
 
-The plan deliberately lives outside the earlier Pair run.  It references the
+The plan lives outside the earlier Pair run.  It references the
 Pair run's immutable manifest/prepared inputs read-only, while every new
 selection, seed map, prediction and report is rooted under the new run.
 """
@@ -432,8 +432,8 @@ def prepare(args: argparse.Namespace) -> dict[str, Any]:
             plan_path, json.dumps(plan, indent=2, sort_keys=True) + "\n"
         )
     except BaseException:
-        # A partially prepared root is intentionally retained for audit and
-        # must never be silently reused.
+        # A partially prepared root is retained for audit and must not be
+        # reused.
         raise
     return {
         "plan": str(plan_path),

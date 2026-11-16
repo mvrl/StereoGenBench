@@ -1,6 +1,6 @@
 """Fail-closed decision validator for resolution Stage A and Stage B.
 
-The existing :mod:`analyze_resolution_ranking` script intentionally assumes a
+The existing :mod:`analyze_resolution_ranking` script assumes a
 Cartesian method-by-variant panel.  This validator leaves that analyzer
 unchanged.  It verifies analyzer reports for the shared ranking variants,
 independently recomputes the scene-cluster statistics from the complete raw
@@ -1995,23 +1995,22 @@ def validate_resolution_decision(
             "ranking_stability_supported": ranking_stability_supported,
             "boundary": (
                 (
-                    "This Stage A decision characterizes only evaluator-grid "
+                    "This Stage A decision characterizes evaluator-grid "
                     "sensitivity when the same frozen prediction artifacts are "
-                    "re-scored at 416x240, 624x360, and 832x480. It does not test "
-                    "method input resolution, inference preprocessing, latent "
-                    "resolution, or native-output generation. "
+                    "re-scored at 416x240, 624x360, and 832x480. Method input "
+                    "resolution, inference preprocessing, latent resolution, "
+                    "and native-output generation stay fixed. "
                 )
                 if config["study_scope"] == EVALUATOR_GRID_STUDY_SCOPE
                 else (
-                    "Ranking decisions apply only to the predeclared shared "
+                    "Ranking decisions apply to the predeclared shared "
                     "variants, methods, metrics, and common scene-cluster panel. "
-                    "Method-only variants are sensitivity analyses and cannot "
-                    "support a ranking claim. "
+                    "Method-only variants are sensitivity analyses. "
                 )
             )
             + (
-                "Without a predeclared metric-unit equivalence margin, absence "
-                "of a supported reversal is not ranking stability."
+                "Ranking stability requires a predeclared metric-unit "
+                "equivalence margin on every primary contrast."
             ),
         },
         "evaluator_grid_provenance": evaluator_grid_provenance,

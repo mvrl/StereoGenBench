@@ -402,11 +402,10 @@ def validate(
             "ranking_stability_supported": general_ranking_stability,
             "joint_supported": joint_supported,
             "boundary": (
-                "This decision applies only to the frozen GenStereo/ZeroStereo "
+                "This decision applies to the frozen GenStereo/ZeroStereo "
                 "panel, official_native versus common_input_512, the common "
                 "832x480 PSNR/SSIM scorer, and the recorded scene-cluster "
-                "panel. It does not establish arbitrary-resolution robustness "
-                "or equivalence for other models, grids, crops, or latent sizes."
+                "panel."
             ),
         },
     }

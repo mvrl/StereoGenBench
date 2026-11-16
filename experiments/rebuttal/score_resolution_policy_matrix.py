@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """Score frozen predictions under a bounded resolution-policy matrix.
 
-This tool is intentionally independent from the production evaluator and from
-``score_resolution_scorer_grid.py``.  It never runs a model and never modifies
-its manifest, path map, collection summary, dataset, or prediction roots.
+This tool is independent of the production evaluator and of
+``score_resolution_scorer_grid.py``.  It runs no model and treats its
+manifest, path map, collection summary, dataset, and prediction roots as
+read-only.
 
 The matrix separates four scientifically different questions:
 
 * ``direct_common``: map prediction and exact native GT independently to a
   shared 416x240, 624x360, or 832x480 grid.
 * ``prediction_native``: keep each prediction byte decode at its native grid
-  and map GT to that grid.  These cells are strictly within-method diagnostics;
+  and map GT to that grid.  These cells are within-method diagnostics;
   cross-method ranking is forbidden because the score grids may differ.
 * ``gt_native_1280``: keep the exact 1280x1280 GT decode unchanged and map the
   prediction directly to that shared grid.
-* ``gt_via_working_to_832``: map GT through an explicitly supplied,
-  method-specific working size and then to 832x480, while mapping the frozen
+* ``gt_via_working_to_832``: map GT through a supplied, method-specific
+  working size and then to 832x480, while mapping the frozen
   prediction directly to 832x480.  This is a method-conditioned diagnostic;
   cross-method ranking is forbidden.
 
@@ -1370,23 +1371,17 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "masked_columns": ["psnr_masked", "ssim_masked"],
             "unmasked_columns": ["psnr_unmasked", "ssim_unmasked"],
             "letterbox_valid_result": "masked columns only",
-            "letterbox_unmasked_result": (
-                "padding diagnostic only; invalid for scientific comparison"
-            ),
+            "letterbox_unmasked_result": "padding diagnostic",
             "masked_ssim": (
                 "mean RGB 7x7 uniform-window SSIM over windows whose complete "
                 "support is inside the pairwise valid mask"
             ),
         },
         "hard_claim_boundaries": [
-            "No aggregate ranking is produced by this scoring tool.",
+            "prediction_native cells are within-method diagnostics.",
             (
-                "prediction_native cells must never be used for a fair "
-                "cross-method ranking."
-            ),
-            (
-                "gt_via_working_to_832 cells must never be used for a fair "
-                "cross-method ranking because GT differs by method."
+                "gt_via_working_to_832 cells are within-method diagnostics "
+                "because GT differs by method."
             ),
             (
                 "For aspect-fit letterbox, only masked PSNR/SSIM are valid; "

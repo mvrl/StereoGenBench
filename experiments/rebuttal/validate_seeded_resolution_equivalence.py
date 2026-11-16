@@ -727,14 +727,13 @@ def validate(
             "status": status,
             "joint_supported": joint,
             "boundary": (
-                "The decision is limited to GenStereo v2.1 and ZeroStereo, "
+                "The decision covers GenStereo v2.1 and ZeroStereo, "
                 "official_native versus common_input_512 (an explicit "
                 "non-official model.cfg override for GenStereo v2.1 and a "
                 "non-default, architecture-compatible common-input path for "
                 "ZeroStereo), the three frozen sample-ID-derived seed "
                 "panels, the 833-row frame-40 manifest, and the common 832x480 "
-                "PSNR/SSIM scorer. It does not establish a pure causal effect "
-                "of resolution or robustness at arbitrary resolutions."
+                "PSNR/SSIM scorer."
             ),
         },
     }

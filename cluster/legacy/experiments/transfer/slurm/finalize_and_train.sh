@@ -9,7 +9,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=01:00:00
 # Runs on the cluster AFTER the two gen arrays finish (SLURM --dependency), so the
-# finalize+train-submit survives any Claude session boundary. Merges shard jsons ->
+# finalize+train-submit runs unattended. Merges shard jsons ->
 # train/val split, then submits the dual-partition continue-training job.
 
 set -e

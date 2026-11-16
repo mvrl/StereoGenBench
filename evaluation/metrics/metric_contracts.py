@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pure, CPU-only metric contracts used by the StereoGenBench evaluator.
 
-This module intentionally has no model-weight or GPU dependency.  Keeping the
+This module has no model-weight or GPU dependency.  Keeping the
 small reference implementations here makes the exact score semantics testable
 without importing DeDoDe, LPIPS, or FoundationStereo.
 """
@@ -214,7 +214,7 @@ def ematch_set_error(
     """Score the source-keypoint index sets used by EMatch.
 
     Submitted StereoGenBench tables used ``containment``.  Jaccard remains
-    available as an explicitly selected sensitivity score.
+    available as a sensitivity score.
     """
     n_gt = len(m_gt)
     n_pred = len(m_pred)

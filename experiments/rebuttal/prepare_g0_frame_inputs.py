@@ -328,7 +328,7 @@ def prepare_one(
                 },
                 "target_rgb": {
                     "path": str(target_path),
-                    "use": "existence-only; never decoded by preparation",
+                    "use": "existence check only",
                 },
                 "decoded_frame_ordinal_zero_based": frame_index,
             },
@@ -352,7 +352,8 @@ def prepare_one(
                 "valid_min_m": float(valid_depth.min()) if valid_depth.size else None,
                 "valid_max_m": float(valid_depth.max()) if valid_depth.size else None,
                 "q65535_policy": (
-                    "valid 5000m boundary code; not automatic proof of clipping"
+                    "valid 5000m boundary code; exactly 5000 m or an "
+                    "upper-clipped source value"
                 ),
             },
             "disparity": {
@@ -366,7 +367,9 @@ def prepare_one(
                 "invalid_sentinel": 0.0,
                 "invalid_policy": "q=0 only; valid_mask is authoritative",
                 "occlusion_policy": (
-                    "not inferred here; source invalidity is not target disocclusion"
+                    "source-depth invalidity is distinct from target "
+                    "disocclusion; the method wrapper derives its inpaint "
+                    "mask during forward warp"
                 ),
                 "valid_min_px": (
                     float(valid_disparity.min()) if valid_disparity.size else None

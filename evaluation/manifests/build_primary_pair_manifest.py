@@ -2,7 +2,7 @@
 """Build a deterministic current-release primary-pair evaluation manifest.
 
 The emitted media paths are POSIX-style paths relative to DATASET_ROOT.  The
-CSV deliberately contains no generation timestamp, so an unchanged dataset
+CSV contains no generation timestamp, so an unchanged dataset
 snapshot produces byte-identical output.
 """
 
@@ -250,9 +250,8 @@ def build_rows(dataset_root: Path, args: argparse.Namespace) -> list[dict[str, A
                         "target_rgb": rel(dataset_root, target_rgb),
                         "source_depth": rel(dataset_root, source_depth),
                         "target_depth": rel(dataset_root, target_depth),
-                        # The release stores metric depth, not a precomputed
-                        # disparity NPZ.  An explicit preparation step must
-                        # populate this field before requesting sd_gt.
+                        # The release stores metric depth.  A preparation step
+                        # must populate this field before requesting sd_gt.
                         "gt_disparity_npz": "",
                         "baseline_json": rel(dataset_root, baseline_path),
                         "trajectory_json": rel(dataset_root, trajectory_path),
@@ -318,8 +317,8 @@ def main() -> int:
         "expected_counts_enforced": not args.no_enforce_release_counts,
         "gt_disparity_npz_populated": False,
         "note": (
-            "This manifest describes the current release tree. It is not the "
-            "unrecovered manifest used to produce the submitted result tables."
+            "This manifest describes the current release tree. The submitted "
+            "result tables used a separate manifest."
         ),
     }
     summary_path.parent.mkdir(parents=True, exist_ok=True)

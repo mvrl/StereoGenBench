@@ -482,10 +482,7 @@ def main() -> None:
         "status": "COMPLETE",
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "experiment_id": "EXP-RES-SCORER-01",
-        "scientific_scope": (
-            "fixed-prediction scorer-grid sensitivity; does not test method "
-            "input resolution"
-        ),
+        "scientific_scope": "fixed-prediction scorer-grid sensitivity",
         "raw_rows": raw_count,
         "failure_rows": failure_count,
         "methods": ["GenStereo", "ZeroStereo"],

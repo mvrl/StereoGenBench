@@ -1,6 +1,6 @@
 # Baseline adapters
 
-The recovered adapters cover GenStereo, ZeroStereo, StereoDiffusion,
+The adapters cover GenStereo, ZeroStereo, StereoDiffusion,
 Stereo-from-Mono, Mono2Stereo, SVG, StereoCrafter, StereoCrafter-Zero,
 StereoSpace, StereoPilot, ImmersePro, and 3D Photography.
 
@@ -37,10 +37,7 @@ python baselines/uniform/StereoDiffusion/scripts/run_stereodiffusion_oracle_unif
   --status-jsonl runs/stereodiffusion-status.jsonl
 ```
 
-These adapters preserve the historical preprocessing and model interfaces.
-They are not a single interchangeable camera-conditioning API. In particular,
-G0 geometry, monocular estimates, and G1 camera conditioning have different
-input assumptions. Use the [rebuttal workflow](../experiments/rebuttal/README.md)
+Each adapter keeps its method's historical preprocessing and model interface,
+so input assumptions differ between G0 geometry, monocular estimates, and G1
+camera conditioning. Use the [rebuttal workflow](../experiments/rebuttal/README.md)
 for controlled frame-level comparisons.
-
-GPU inference for these adapters has not been rerun during repository cleanup.

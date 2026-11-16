@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Re-score one frozen prediction panel at the three Stage-A scorer grids.
 
-This is the data-production step for ``EXP-RES-SCORER-01``.  It deliberately
-does not run either generation method.  For each manifest sample it decodes
+This is the data-production step for ``EXP-RES-SCORER-01``.  It runs neither
+generation method.  For each manifest sample it decodes
 the target frame once, loads each method's already-frozen prediction once,
 and evaluates the same bytes at 416x240, 624x360, and 832x480.
 

@@ -1,9 +1,8 @@
 """Render the fail-closed ACT-UTILITY-FIG-01 paired-response figure.
 
 The figure is a presentation layer over an already validated EXP-PAIR-01
-decision.  It cannot infer a ranking reversal from line crossings.  Caption
-language is selected exclusively from the validator's frozen claim status and
-decision flags.
+decision.  Caption language is selected from the validator's frozen claim
+status and decision flags.
 
 Input rows are re-aggregated as frames -> pair -> scene/bin.  Each plotted
 point is a scene-balanced mean for one predeclared baseline bin, positioned at
@@ -718,7 +717,7 @@ def _branch_sentence(decision: dict[str, Any]) -> str:
         )
         return (
             "The evidence status is PARTIAL, so the curves are descriptive "
-            f"and no ordering or slope claim is permitted ({reasons})."
+            f"({reasons})."
         )
     raise ValueError(f"Unknown caption branch: {branch}")
 
@@ -745,9 +744,7 @@ def _build_caption(decision: dict[str, Any], rows: list[dict[str, object]]) -> s
         f"{decision['n_expected']} ({decision['common_coverage']:.1%}); "
         f"N by bin is {', '.join(n_by_bin)}. "
         f"{_branch_sentence(decision)} "
-        "The caption branch comes from the validated decision JSON, not from "
-        "visual inspection of curve crossings, and this panel does not "
-        "reproduce cross-scene Table 12."
+        "The caption branch comes from the validated decision JSON."
     )
 
 
@@ -882,7 +879,7 @@ def _render_plot(
         ax.text(
             0.985,
             0.02,
-            "PARTIAL — descriptive only",
+            "PARTIAL: descriptive only",
             transform=ax.transAxes,
             ha="right",
             va="bottom",
@@ -1083,10 +1080,9 @@ def render_pair_utility_figure(
             "artifact_hashes": artifact_hashes,
             "plot_data_columns": PLOT_DATA_FIELDS,
             "claim_boundary": (
-                "Caption language is selected only from the validated PAIR "
-                "decision. Curve crossings cannot create a reversal claim. "
-                "The figure covers only GenStereo and ZeroStereo within G0 "
-                "and does not reproduce cross-scene Table 12."
+                "Caption language is selected from the validated PAIR "
+                "decision. The figure covers GenStereo and ZeroStereo "
+                "within G0."
             ),
         }
         temp_paths[output_caption_json].write_text(

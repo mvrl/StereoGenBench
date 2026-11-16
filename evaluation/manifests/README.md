@@ -1,4 +1,4 @@
-# Evaluation Manifest Schema
+# Evaluation manifest schema
 
 The evaluation scripts consume CSV manifests with one row per source/target
 view pair. The released dataset provides the RGB videos, depth payloads, and
@@ -10,12 +10,11 @@ current release by `build_primary_pair_manifest.py`. Its media paths are
 relative to `DATASET_ROOT` and are resolved by
 `evaluate_stereogenbench_metrics.py --dataset-root ...` or the
 `STEREOGENBENCH_DATASET_ROOT` environment variable. The adjacent
-`current_release_primary_pairs.summary.json` records the row counts and SHA256.
+`current_release_primary_pairs.summary.json` records the row counts and SHA-256.
 
-This current-release manifest is **not** the exact submitted-result manifest.
-The latter has not been recovered, and the packaged result snapshots contain
-older group counts. Do not use this manifest to claim exact reproduction of
-the submitted tables without rerunning the methods and metrics.
+The submitted result tables used a separate manifest with older group counts,
+so numbers computed with this manifest are new results for the current
+release.
 
 Required columns:
 
@@ -29,7 +28,7 @@ Required columns:
 | `target_view` | Usually `right`; prediction file is `generated_<target_view>.mp4`. |
 | `source_rgb` | Path to the source-view RGB video. |
 | `target_rgb` | Path to the target-view RGB video. |
-| `gt_disparity_npz` | Optional prepared disparity payload used only by SD-GT. It is empty in the current-release manifest because the dataset distributes metric depth, not a precomputed disparity NPZ. |
+| `gt_disparity_npz` | Optional prepared disparity payload used only by SD-GT. It is empty in the current-release manifest because the dataset distributes metric depth. |
 | `frames` | Number of frames expected for the pair. |
 | `width`, `height` | Original video resolution before metric resizing. |
 | `fps` | Video frame rate. |

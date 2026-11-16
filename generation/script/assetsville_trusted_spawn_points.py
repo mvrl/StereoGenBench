@@ -15,8 +15,8 @@ ASSETSVILLE_EXISTING_TRUSTED_SPAWN_LOCATIONS_CM: Tuple[Coordinate3D, ...] = (
 )
 
 
-# These coordinates were transcribed from the user-provided screenshot in XYZ
-# order and should be kept in that priority order for first-run scheduling.
+# These coordinates were transcribed from a screenshot in XYZ order and
+# should be kept in that priority order for first-run scheduling.
 ASSETSVILLE_USER_PRIORITY_TRUSTED_SPAWN_LOCATIONS_CM: Tuple[Coordinate3D, ...] = (
     (19054.85, -1468.6, -0.00002),
     (9298.0, -2952.5, -0.00013),

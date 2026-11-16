@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze Table-5 prediction assets and build the all-method task plan.
 
-This stage is deliberately expensive: it SHA-256 hashes every available
+This stage is expensive: it SHA-256 hashes every available
 ``generated_right.mp4`` in the frozen variants, plus every selected source and
 target MP4 and every selected disparity NPZ consumed by the frozen evaluator.
 It writes nothing until every cardinality, mapping, and hash check has passed.

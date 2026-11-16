@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=M2SV_full
 #SBATCH --output=/path/to/workspace/projects/genstereobench/logs/m2svid_full_%j.txt
-#SBATCH -A engr-lab-jacobsn
+#SBATCH -A YOUR_SLURM_ACCOUNT
 #SBATCH -p general-gpu
 # general-gpu only (H100, non-preempt) -> stable, no more preemption disruptions (user: 重新排 general-gpu)
 #SBATCH --nodes=1

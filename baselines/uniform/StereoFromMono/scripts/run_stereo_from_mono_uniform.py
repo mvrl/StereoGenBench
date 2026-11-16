@@ -437,7 +437,7 @@ def process_sample(row: dict[str, str], args: argparse.Namespace, model: torch.n
             "sample_id": row.get("sample_id"),
             "variant": args.variant,
             "model": "Stereo-from-Mono",
-            "model_kind": "official stereo matching disparity network, not a single-image generator",
+            "model_kind": "official stereo matching disparity network",
             "benchmark_tier": "G0_target_geometry_smoke" if args.stereo_input == "gt_warped_right" else "G2_diagnostic",
             "metric_validity_suggestion": "target_view_aligned" if args.stereo_input == "gt_warped_right" else "unaligned_diagnostic",
             "source_rgb": row["source_rgb"],

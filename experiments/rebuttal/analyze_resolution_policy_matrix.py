@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Audit and summarize the frozen resolution scoring-policy matrix.
 
-This analyzer is deliberately diagnostic.  Formal confirmatory scorer-grid
-decisions remain in ``validate_resolution_decision.py``.  The tool enforces the
-matrix claim boundary: only cells explicitly marked cross-method-valid receive
-an inter-method gap; prediction-native and method-conditioned-GT cells receive
-within-method deltas only.
+This analyzer is diagnostic.  Formal confirmatory scorer-grid decisions remain
+in ``validate_resolution_decision.py``.  Cells marked cross-method-valid
+receive an inter-method gap; prediction-native and method-conditioned-GT cells
+receive within-method deltas only.
 """
 
 from __future__ import annotations
@@ -541,8 +540,8 @@ def analyze(args: argparse.Namespace) -> dict[str, object]:
                 "are excluded."
             ),
             (
-                "Diagnostic 95% intervals are unadjusted and cannot replace "
-                "the confirmatory Stage A decision."
+                "Diagnostic 95% intervals are unadjusted; the Stage A "
+                "decision is the confirmatory one."
             ),
             (
                 "AREA cells containing any upsampling step remain in raw "

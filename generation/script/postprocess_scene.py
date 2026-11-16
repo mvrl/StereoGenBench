@@ -1709,7 +1709,7 @@ def select_openexr_channel(channels) -> Optional[np.ndarray]:
     OpenEXR 3.x may expose the file either as split scalar keys such as
     ``FinalImageZDepth.R`` or as one grouped ``FinalImageZDepth`` RGBA array.
     In the grouped representation, OpenEXR's channel order is R, G, B, A, so
-    array index zero is the explicitly requested R component.
+    array index zero is the requested R component.
     """
 
     if not channels:

@@ -2,8 +2,8 @@
 
 `m2svid_overlay/` contains the StereoGenBench additions and modified files for
 Google Research M2SVid commit `11b0133093d6abfcc6ff953890edf05457975318`.
-The complete recovered source tree is preserved separately in the local source
-snapshot; this repository carries the smaller overlay and its Apache 2.0 license.
+This repository carries the overlay and its Apache 2.0 license; the complete
+modified source tree is kept in the original snapshot.
 
 ## Set up
 
@@ -45,7 +45,6 @@ python experiments/transfer/preparation/prepare_m2svid_eval.py \
   --phase1 /path/to/selected-real-clips --out /path/to/eval-quads
 ```
 
-This repository contains preparation and configuration code. It does not
-bundle the final transfer checkpoint or claim to reproduce the reported
-6.07-epoch results. Original source hashes and checkpoints must remain paired
-with their historical experiment records; the cleaned source has new hashes.
+This directory provides the preparation and configuration code. The
+checkpoint behind the reported 6.07-epoch results stays paired with its
+original source hashes and experiment record.

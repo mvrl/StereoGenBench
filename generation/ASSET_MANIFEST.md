@@ -1,8 +1,8 @@
-# Asset Manifest
+# Asset manifest
 
-This repository does not redistribute third-party Unreal environment packs or licensed FBX binaries. It documents the asset categories and content roots expected by the pipeline so that the project can be reconstructed with locally downloaded assets.
+The pipeline uses third-party Unreal environment packs and licensed FBX files that are downloaded separately. This manifest lists the asset categories and content roots the pipeline expects, so that the project can be reconstructed with locally downloaded assets.
 
-## External Sources
+## External sources
 
 - Environment packs: free assets downloaded through Fab and added to the Unreal project under matching `/Game/...` roots
 - Character FBX source: Mixamo Characters
@@ -10,7 +10,7 @@ This repository does not redistribute third-party Unreal environment packs or li
 - Motion FBX source: Mixamo Motions and Motion Packs
   - https://www.mixamo.com/#/?page=1&type=Motion%2CMotionPack
 
-## Character and Motion Interface
+## Character and motion interface
 
 The pipeline can import locally provided FBX assets from:
 
@@ -19,17 +19,17 @@ The pipeline can import locally provided FBX assets from:
 
 Current configuration expects:
 
-- `15` character FBX files
-- `30` animation FBX files
+- 15 character FBX files
+- 30 animation FBX files
 
 Imported UE content roots:
 
 - Characters: `/Game/DatasetImported/Characters`
 - Animations: `/Game/DatasetImported/Animations`
 
-## Environment Packs Used by the Current Dataset Snapshot
+## Environment packs used by the current dataset snapshot
 
-The table below lists the dataset-facing environments used by the final public snapshot, the corresponding UE content roots, and representative `.umap` entries expected by launchers or validation scripts.
+Each row gives a dataset-facing environment in the final public snapshot, its UE content root, and representative `.umap` entries that launchers or validation scripts expect.
 
 | Dataset-facing environment | UE content root | Representative UE map path(s) | Source channel |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ The table below lists the dataset-facing environments used by the final public s
 | `UndergroundSciFi` | `/Game/UndergroundSciFi` | `/Game/UndergroundSciFi/Maps/UndergroundSciFi_Demo`, `/Game/UndergroundSciFi/Maps/DemoMap3` | Fab free environment pack |
 | `UtopianCity` | `/Game/UtopianCity` | `/Game/UtopianCity/Maps/UtopianCityDemoMap` | Fab free environment pack |
 
-## Reviewer-Friendly Reconstruction Path
+## Reconstructing the project
 
 To reconstruct a runnable local project:
 
@@ -71,6 +71,6 @@ To reconstruct a runnable local project:
    - `external_assets/actions`
 5. Open `StereoDataset.uproject` and run the pipeline entrypoints described in `README.md`.
 
-## Redistribution Note
+## Asset licensing
 
-This package documents asset dependencies for reproducibility only. It does not assert redistribution rights for the original third-party assets.
+The original third-party assets remain under their publishers' terms.

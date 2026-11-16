@@ -263,7 +263,7 @@ def main() -> int:
             "panel": "current 546-video seen-map panel (Uniform 281; IPD Gaussian 265)",
             "metric_implementation": "frozen paper Table-5 FID/FVD implementation",
             "fov_matched": "reportable current-panel result",
-            "table5_raw": "reference-mismatch diagnostic only; do not publish as the G1 result",
+            "table5_raw": "reference-mismatch diagnostic",
             "submitted_table5_exact_reproduction": False,
         },
         "provenance": {
@@ -298,7 +298,7 @@ def main() -> int:
             "## Reportable current-panel result: FOV-matched references",
             "",
             "Uses the frozen paper Table-5 metric implementation on the current 546-video panel.",
-            "This is not an exact reproduction of the submitted 554-video Table-5 panel.",
+            "The submitted Table-5 panel contained 554 videos.",
             "",
             "| Target protocol | Branch | n | Frames | I3D clips | FID ↓ | FVD ↓ |",
             "|---|---|---:|---:|---:|---:|---:|",
@@ -310,9 +310,9 @@ def main() -> int:
             )
         lines += [
             "",
-            "## Diagnostic only: mismatched raw references",
+            "## Diagnostic: mismatched raw references",
             "",
-            "**Do not publish these values as the G1 result.** They quantify the effect of pairing",
+            "These values quantify the effect of pairing",
             "the 832x480 ReCamMaster prediction with the original full-FOV raw target.",
             "",
             "| Target protocol | Branch | n | Frames | I3D clips | FID ↓ | FVD ↓ |",

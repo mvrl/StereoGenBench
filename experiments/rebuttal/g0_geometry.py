@@ -6,9 +6,9 @@ units:
     x_target = x_source - disparity_px
 
 Depth-invalid pixels are represented by disparity zero and must not be treated
-as identity correspondences.  These helpers are intentionally kept outside
-the third-party repositories so the benchmark policy is explicit, hashable,
-and does not modify the checked-out method sources.
+as identity correspondences.  These helpers live outside the third-party
+repositories so the benchmark policy is explicit and hashable, and the
+checked-out method sources stay unmodified.
 """
 
 from __future__ import annotations

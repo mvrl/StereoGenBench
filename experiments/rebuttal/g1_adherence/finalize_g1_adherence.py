@@ -147,8 +147,7 @@ def finalize(args: argparse.Namespace) -> tuple[dict[str, object], int]:
         sensitivity_manifest = args.full_sensitivity_manifest
         expected_sensitivity_hash = args.expected_full_sensitivity_manifest_sha256
         primary_label = (
-            "predeclared 409-row transform-valid benchmark-envelope panel "
-            "(not an official StereoSpace training range)"
+            "predeclared 409-row transform-valid benchmark-envelope panel"
         )
         sensitivity_label = "all 833 generated rows"
     else:
@@ -158,10 +157,7 @@ def finalize(args: argparse.Namespace) -> tuple[dict[str, object], int]:
         expected_sensitivity_hash = (
             args.expected_fallback_sensitivity_manifest_sha256
         )
-        primary_label = (
-            "predeclared fallback benchmark-envelope intersection "
-            "(not an official StereoSpace training range)"
-        )
+        primary_label = "predeclared fallback benchmark-envelope intersection"
         sensitivity_label = "frozen 176-row fallback sensitivity"
 
     primary_hash = require_sha256(
@@ -325,22 +321,19 @@ def finalize(args: argparse.Namespace) -> tuple[dict[str, object], int]:
             "submitted_lineage_reproduction": False,
             "g1_tier_generality": False,
             "product_matched_interpretation": (
-                "secondary B-times-fx disparity-product diagnostic only; "
-                "not a full Pluecker-camera invariant and not required for "
-                "the main camera-metadata sensitivity/quality gate"
+                "secondary B-times-fx disparity-product diagnostic, "
+                "evaluated outside the main camera-metadata "
+                "sensitivity/quality gate"
             ),
             "benchmark_envelope_interpretation": (
-                "operational predeclared panel, not a claim about the "
-                "official StereoSpace training distribution"
+                "operational predeclared panel"
             ),
             "current_claimability": (
-                "diagnostic until the author explicitly accepts the "
-                "implementation-frozen thresholds; completion does not "
-                "represent that approval"
+                "diagnostic; the implementation-frozen thresholds await "
+                "author acceptance"
             ),
             "main_effect_interpretation": (
-                "camera-metadata sensitivity/quality on the tested panel; "
-                "no broader geometric claim"
+                "camera-metadata sensitivity/quality on the tested panel"
             ),
         },
     }

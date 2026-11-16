@@ -1,7 +1,8 @@
 # EXP-RES-METHOD-01 Stage B execution chain
 
-This directory contains the isolated method-input-resolution experiment. It
-does not reuse or overwrite the frozen Pair predictions.
+This experiment varies the method input resolution. It writes every new
+selection, seed map, prediction, and report under its own run root and treats
+the frozen Pair manifest and prepared inputs as read-only.
 
 Frozen design:
 
@@ -15,11 +16,10 @@ Frozen design:
 - common 832x480 PSNR/SSIM scorer;
 - both GPU arrays are capped at two concurrent one-GPU tasks.
 
-The proposed resolution contract must be frozen before any inference and
-copied to `resolution_method_plan.frozen.json` before `prepare_cpu.sbatch`
-runs. The user specified the research question; the practical-equivalence
-margins are implementation choices frozen before results. The prepare job
-binds the source 833-row Pair
+Freeze the resolution contract before any inference and copy it to
+`resolution_method_plan.frozen.json` before `prepare_cpu.sbatch` runs. The
+practical-equivalence margins are implementation choices fixed in that
+contract before any results. The prepare job binds the source 833-row Pair
 decision, frozen contract, manifest, prepared inputs, geometry/path-map
 artifacts, and all three new runner sources by SHA-256. Its output reports the
 execution-plan SHA-256.
@@ -34,7 +34,7 @@ Submission order:
 2. After it completes, submit `smoke_array.sbatch`, exporting that run root and
    the reported execution-plan hash.
 3. Submit `full_array.sbatch` with an `afterok` dependency on the entire smoke
-   array. Do not release the full panel when any smoke cell fails.
+   array, so the full panel runs only when every smoke cell passes.
 4. Submit `postprocess_cpu.sbatch` with an `afterok` dependency on the entire
    full array, exporting the full array job ID and the same frozen hashes.
 
@@ -49,9 +49,8 @@ terminal artifact is
 means the full ledger is complete; the separate `scientific_claim` fields state
 whether the equivalence claim is supported by the frozen margins.
 
-At `%2`, this chain itself uses at most two GPUs. Based on the completed Pair
-shard timings, the 48-task full array is expected to need roughly 8–14 hours of
-GPU execution after allocation, plus smoke, queue, and CPU postprocessing. It
-therefore remains a full 833-row experiment under the 48-hour rule. When other
-experiment chains are active, their combined running GPU count must still stay
-at or below four.
+At `%2`, this chain uses at most two GPUs. Based on the completed Pair shard
+timings, the 48-task full array is expected to need roughly 8 to 14 hours of
+GPU execution after allocation, plus smoke, queue, and CPU postprocessing.
+That is within the 48-hour limit for running the full 833-row panel. All
+concurrently running experiment chains share a budget of four GPUs.

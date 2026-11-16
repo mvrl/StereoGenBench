@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Score frame-level StereoGenBench predictions on a frozen paired manifest.
 
-This is the explicit PNG contract for the server-side paired-baseline and
+This is the PNG scoring interface for the server-side paired-baseline and
 resolution experiments.  It consumes the 26-column wrapper-input manifests
-created by ``prepare_paired_manifest.py``; it does not consume the separate
-27-column video-evaluator manifest.
+created by ``prepare_paired_manifest.py``; the 27-column video-evaluator
+manifest is a separate schema.
 
 Default prediction layout:
 

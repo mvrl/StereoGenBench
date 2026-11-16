@@ -7,5 +7,4 @@ experiment stages. Scientific settings are described in
 
 Historical verification requires the original frozen execution contract and
 source tree. Set `STEREOGENBENCH_REBUTTAL_SNAPSHOT` to that tree. The original
-run-specific execution record is retained in the source archive rather than
-published as a current result.
+run-specific execution record is kept in the original snapshot.

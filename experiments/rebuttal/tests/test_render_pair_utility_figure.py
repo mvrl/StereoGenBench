@@ -211,7 +211,7 @@ class PairUtilityFigureTests(unittest.TestCase):
                 file_sha256(metric_csv),
             )
             self.assertIn(
-                "not from visual inspection",
+                "comes from the validated decision JSON",
                 outputs["output_caption_txt"].read_text(encoding="utf-8"),
             )
             for path in outputs.values():

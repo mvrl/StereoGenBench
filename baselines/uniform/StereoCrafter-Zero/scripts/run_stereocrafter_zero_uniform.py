@@ -339,9 +339,7 @@ def run_one(
         "benchmark_tier": "G2_unaligned_monocular",
         "metric_validity": "unaligned_diagnostic",
         "benchmark_contract": "appendix_single_frame_to_stereo_video",
-        "benchmark_contract_note": (
-            "single source frame plus fixed prompt; not a left-video-conditioned paired-view converter"
-        ),
+        "benchmark_contract_note": "single source frame plus fixed prompt",
         "sample_view_id": sample_view_id,
         "sample_id": row["sample_id"],
         "source_view": row["source_view"],

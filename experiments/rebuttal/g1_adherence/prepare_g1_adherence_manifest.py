@@ -1,6 +1,6 @@
 """Freeze manifests and the six-condition plan for EXP-G1-ADHERE-01.
 
-This module is intentionally inference-free.  It validates and hash-binds the
+This module runs no inference.  It validates and hash-binds the
 released 833-row frame-40 manifest, predeclares the 409-row transform-valid
 benchmark-envelope primary subset, and creates a row-complete StereoSpace
 conditioning plan.  A previously
@@ -1301,9 +1301,7 @@ def prepare_g1_adherence_bundle(
                     "predeclared_transform_valid_benchmark_envelope_primary"
                 ),
                 "scope_boundary": (
-                    "This is a transform-valid benchmark-envelope subset. No "
-                    "claim is made that it matches StereoSpace's official "
-                    "training distribution."
+                    "This is a transform-valid benchmark-envelope subset."
                 ),
                 "subset_of": EXPECTED_FULL_FILENAME,
             },
@@ -1334,9 +1332,7 @@ def prepare_g1_adherence_bundle(
                         "benchmark_envelope_primary"
                     ),
                     "scope_boundary": (
-                        "This is a transform-valid benchmark-envelope subset. "
-                        "No claim is made that it matches StereoSpace's "
-                        "official training distribution."
+                        "This is a transform-valid benchmark-envelope subset."
                     ),
                     "strict_subset_of": FALLBACK_FILENAME,
                 }
@@ -1382,7 +1378,8 @@ def prepare_g1_adherence_bundle(
             ),
             "product_matched_in_main_adherence_gate": False,
             "product_matched_geometry_boundary": (
-                "Preserving B*fx is not a complete Plucker-geometry invariant."
+                "product_matched preserves B*fx while changing both "
+                "baseline and fx."
             ),
         },
         "decision_parameters": {
@@ -1391,7 +1388,7 @@ def prepare_g1_adherence_bundle(
             "equivalence_margin_db": EQUIVALENCE_MARGIN_DB,
             "warning": (
                 "These values are implementation-frozen for reproducibility "
-                "but are not represented as author-approved."
+                "and await author approval."
             ),
         },
         "artifacts": artifact_metadata,

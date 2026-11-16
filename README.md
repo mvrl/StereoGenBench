@@ -13,8 +13,8 @@ transfer experiments.
 | `baselines/` | Inference adapters and benchmark input preparation |
 | `experiments/rebuttal/` | Paired-baseline, resolution, and G0/G1 analyses |
 | `experiments/transfer/` | M2SVid training overlay and sim-to-real preparation |
-| `cluster/legacy/` | Historical Slurm templates, separated from normal entrypoints |
-| `docs/` | Protocol, source inventory, and validation notes |
+| `cluster/legacy/` | Slurm templates from the original runs |
+| `docs/` | Protocol, source inventory, and testing notes |
 
 ## Install
 
@@ -26,9 +26,8 @@ python -m pytest -q
 ```
 
 For learned evaluation metrics, install `evaluation/requirements.txt` in the
-environment containing the relevant model assets. Baseline methods and M2SVid
-use their own upstream environments; their dependencies are not combined into
-one environment.
+environment containing the relevant model assets. Each baseline method and
+M2SVid runs in its own upstream environment.
 
 ## Quick start
 
@@ -44,12 +43,12 @@ python tools/sgb.py evaluate \
 ```
 
 Video predictions use `<pred-root>/<sample_view_id>/generated_<target_view>.mp4`.
-Rebuttal frame predictions use `<prediction-root>/<sample_id>.png`; their
-manifest is a separate schema.
+Rebuttal frame predictions use `<prediction-root>/<sample_id>.png` with their
+own manifest schema.
 
-The bundled 739-scene manifest describes the current dataset release. Historical
-paper and rebuttal runs used separate frozen manifests and prediction assets.
-Source recovery and CPU tests do not constitute a reproduction of those runs.
+The bundled 739-scene manifest describes the current dataset release. The
+paper and rebuttal runs used their own frozen manifests and prediction assets,
+and reproducing those numbers requires both.
 
 ## Workflows
 
@@ -59,7 +58,7 @@ Source recovery and CPU tests do not constitute a reproduction of those runs.
 - [Run rebuttal analyses](experiments/rebuttal/README.md)
 - [Prepare M2SVid transfer experiments](experiments/transfer/README.md)
 - [Sources and licenses](docs/SOURCES.md)
-- [Validation and known limits](docs/VALIDATION.md)
+- [Testing](docs/VALIDATION.md)
 
 Dataset media, pretrained weights, generated predictions, Unreal/Fab assets,
 and local environments are supplied separately. Authored code is MIT licensed;

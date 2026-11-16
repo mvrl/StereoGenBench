@@ -41,7 +41,7 @@ def test_boundary_codes_do_not_prove_clipping() -> None:
     source_m = np.array([0.05, 0.1, 5000.0, 6000.0], dtype=np.float32)
     codes = encode_depth_meters(source_m)
 
-    # Exact-boundary and clipped source values intentionally share a code.
+    # Exact-boundary and clipped source values share a code.
     np.testing.assert_array_equal(codes, [1, 1, 65535, 65535])
     _, valid, lower_boundary, upper_boundary = decode_depth_codes(codes)
     np.testing.assert_array_equal(valid, [True, True, True, True])

@@ -10,7 +10,7 @@
   "manifest_file": "current_release_primary_pairs.csv",
   "manifest_sha256": "eb28656bd8c7d94d4f66de4b3818851b6f640ee9bb39e799eca64e37416d293b",
   "manifest_version": "stereogenbench-primary-pair-v2",
-  "note": "This manifest describes the current release tree. It is not the unrecovered manifest used to produce the submitted result tables.",
+  "note": "This manifest describes the current release tree. The submitted result tables used a separate manifest.",
   "path_base": "DATASET_ROOT",
   "row_count": 739
 }

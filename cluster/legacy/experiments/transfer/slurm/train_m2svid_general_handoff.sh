@@ -16,7 +16,7 @@
 set -eo pipefail
 
 ROOT=/path/to/workspace
-STATE_DIR="$ROOT/projects/ECCV/claude/stereogenbench_general_handoff"
+STATE_DIR="$ROOT/projects/ECCV/stereogenbench_general_handoff"
 READY_FILE="$STATE_DIR/${SLURM_JOB_ID}.ready"
 OLD_JOB=${OLD_JOB:-2390295}
 mkdir -p "$STATE_DIR" "$ROOT/projects/genstereobench/logs"

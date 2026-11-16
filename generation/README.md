@@ -3,35 +3,31 @@
 Based on generation release `v20260727_01`; see `../docs/SOURCES.md`.
 
 This directory contains the Unreal Engine production pipeline used to
-generate the released six-camera stereo-video dataset, together with a tested
-Python loader for RGB, metric depth, and camera poses.
+generate the released six-camera stereo-video dataset, together with a Python
+loader for RGB, metric depth, and camera poses.
 
 Related resources:
 
 - Dataset: https://huggingface.co/datasets/stereo-dataset/stereo-dataset
-- Companion basic-evaluation artifact:
-  [evaluation tools](../evaluation/README.md)
+- [Evaluation tools](../evaluation/README.md)
 
-## Scope boundary
+## Scope
 
-This endpoint supports inspection of the generation configuration, local
-reconstruction of the Unreal project after separately obtaining the listed
-third-party assets, exact decoding of the released depth representation, and
-geometry audits on released scenes. It does not bundle dataset media,
-third-party Unreal/FBX assets, model predictions, checkpoints, metric caches,
-or the unrecovered manifest and wrappers used for the submitted result tables.
-The companion endpoint provides the independently packaged basic evaluator and
-current-release manifest; neither endpoint alone claims exact reproduction of
-the submitted tables.
+Use this directory to inspect the generation configuration, rebuild the Unreal
+project from the third-party assets listed in
+[ASSET_MANIFEST.md](ASSET_MANIFEST.md), decode the released depth
+representation exactly, and run geometry audits on released scenes. Dataset
+media, third-party Unreal/FBX assets, model predictions, and checkpoints are
+distributed separately.
 
 ## Dataset snapshot
 
 - Unreal Engine: `5.5.x` (the original runs used `5.5.4`)
-- Camera rig: `6` synchronized cameras (`15` unordered view pairs)
-- Video format: `1280 x 1280`, `81` frames, `15 fps`
-- Public snapshot: `8,493` complete scenes across `25` maps
-- Train split: `7,754` scenes
-- Eval split: `739` scenes
+- Camera rig: 6 synchronized cameras (15 unordered view pairs)
+- Video format: 1280 x 1280, 81 frames, 15 fps
+- Public snapshot: 8,493 complete scenes across 25 maps
+- Train split: 7,754 scenes
+- Eval split: 739 scenes
 - Baseline families:
   - `IPD_Gaussian`
   - `Uniform`
@@ -56,8 +52,8 @@ The bundled production loop:
 8. postprocesses per-camera outputs into compressed videos and metadata; and
 9. finalizes `baseline.json`, `trajectory.json`, and scene-complete metadata.
 
-The public dataset contains finalized per-scene videos and metadata rather than
-raw Movie Render Queue frame folders.
+The public dataset contains the finalized per-scene videos and metadata from
+steps 8 and 9.
 
 ## Load RGB, metric depth, and poses
 
@@ -84,33 +80,30 @@ depth_m = 0.1 * 50000 ** ((q - 1) / 65534)
 ```
 
 Codes `1` and `65535` decode to the `0.1 m` floor and `5000 m` ceiling,
-respectively. The loader exposes both boundary-code masks. A boundary code can
-represent either an exact boundary value or clipping, so the code alone does
-not prove clipping.
+respectively. The loader exposes both boundary-code masks. A boundary code
+represents either an exact boundary value or a clipped one.
 
 The stored scalar is `FinalImageZDepth.R`, the optical-axis/View-Z quantity
-written as `SceneDepth` by Unreal Engine's world-depth material. It is not the
-camera-center ray-range quantity stored in G.
+written as `SceneDepth` by Unreal Engine's world-depth material. The
+camera-center ray range is the separate G channel.
 
-RGB, depth, and camera pose must be matched by frame index rather than
-container timestamp: RGB and depth files can advertise different frame rates
-while containing the same 81 indexed frames. See
-[`docs/depth_format.md`](docs/depth_format.md) for the complete contract and
-the exact NPZ-to-FFV1 round-trip command.
+Match RGB, depth, and camera pose by frame index. RGB and depth files can
+advertise different frame rates while containing the same 81 indexed frames,
+so container timestamps are unreliable. See
+[`docs/depth_format.md`](docs/depth_format.md) for the full format description
+and the NPZ-to-FFV1 round-trip command.
 
 ## Geometry audit
 
 `script/validate_geometry_logdepth_v2.py` performs the depth-aware audit with
-the released logarithmic codec. The fixed recovered 50-scene sample is stored
-at
+the released logarithmic codec. The fixed 50-scene sample is stored at
 `script/geometry_audit_samples/geometry_validation_sample_20260506.json`.
 The audit's assumptions, two-scene smoke command, full-sample command, and
-interpretation boundary are documented in
-[`docs/geometry_audit.md`](docs/geometry_audit.md).
+scope are documented in [`docs/geometry_audit.md`](docs/geometry_audit.md).
 
-The older `script/validate_geometry_snapshot.py` remains useful for structure,
-intrinsics, pose, and baseline checks, but its legacy depth-dependent
-diagnostics treated log codes as linear values and are not authoritative.
+The older `script/validate_geometry_snapshot.py` still covers structure,
+intrinsics, pose, and baseline checks. Its depth-dependent diagnostics read
+log codes as linear values and are superseded by the v2 script.
 
 ## Reconstruct the Unreal project
 
@@ -173,26 +166,15 @@ Common environment variables implemented by that launcher are:
 - `tools/depth_npz_ffv1_roundtrip.py`
   - exact log-depth NPZ-to-FFV1 converter and round-trip validator
 - `docs/depth_format.md` and `docs/geometry_audit.md`
-  - release-format and audit contracts
+  - release format and geometry audit notes
 - `StereoDataset/Content/Python/run_production_batch.py`
   - bundled Unreal Python console entrypoint
 - `StereoDataset/StereoDataset.uproject`
   - Unreal project descriptor
 
-## What is not included
-
-This code-and-config artifact does not redistribute:
-
-- rendered dataset media or local workspace snapshots;
-- local logs, crash dumps, caches, or temporary reports;
-- model predictions, checkpoints, per-sample metric outputs, or feature caches;
-- proprietary or non-redistributable Unreal assets; or
-- licensed FBX binaries.
-
 ## Licenses
 
 Authored source code is released under the [MIT License](LICENSE). The rendered
 dataset and authored dataset metadata use [CC BY 4.0](DATASET_LICENSE.md).
-Neither license applies to the third-party source assets listed in
-[ASSET_MANIFEST.md](ASSET_MANIFEST.md); those assets are not redistributed and
-retain their original terms.
+The third-party source assets listed in [ASSET_MANIFEST.md](ASSET_MANIFEST.md)
+keep their original terms and are obtained separately.

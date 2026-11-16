@@ -512,9 +512,8 @@ def render_markdown(report: dict[str, object]) -> str:
         lines.append("")
     lines.extend(
         [
-            "> A point-estimate sign change is not sufficient. Use a ranking-change "
-            "claim only when the frozen manifest is complete and the paired common-scene "
-            "uncertainty supports the stated contrast.",
+            "> A ranking-change claim requires a complete frozen manifest and paired "
+            "common-scene uncertainty that supports the stated contrast.",
             "",
         ]
     )

@@ -737,7 +737,7 @@ class ResolutionDecisionValidatorTests(unittest.TestCase):
                 12,
             )
             self.assertIn(
-                "does not test method input resolution",
+                "native-output generation stay fixed",
                 result["claim"]["boundary"],
             )
 

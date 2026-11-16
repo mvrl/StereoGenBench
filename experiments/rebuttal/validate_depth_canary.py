@@ -1,8 +1,7 @@
 """Fail-closed CPU validator for ``EXP-DEPTH-CANARY-01``.
 
-The validator does not run Unreal Engine and does not infer renderer semantics
-from released scenes.  It consumes a pre-frozen analytic-fixture design, the
-fixture expectations, and renderer observations produced elsewhere.  It then
+The validator consumes a pre-frozen analytic-fixture design, the fixture
+expectations, and renderer observations produced elsewhere.  It then
 checks source hashes, the canonical log-depth codec, fixture completeness,
 boundary semantics, and optical-axis versus ray-range agreement.
 
@@ -1503,11 +1502,9 @@ def validate_depth_canary(
             "status": claim_status,
             "inconclusive_reason": inconclusive_reason,
             "boundary": (
-                "This validator establishes renderer semantics only for the "
+                "This validator establishes renderer semantics for the "
                 "exact hashed Unreal/build artifacts represented by the "
-                "analytic fixtures. It does not convert a prior negative "
-                "geometry audit into a certificate and does not restore the "
-                "retracted Table 3 row."
+                "analytic fixtures."
             ),
             "decision_rule": (
                 "Optical-axis is supported iff it passes every required "

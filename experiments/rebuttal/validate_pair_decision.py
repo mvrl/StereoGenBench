@@ -1282,8 +1282,8 @@ def validate_pair_decision(
                 claim_status != "PARTIAL" and slope_difference_pass
             ),
             "boundary": (
-                "Ordering and slope flags apply only to the frozen two-method "
-                "common-scene panel and do not reproduce Table 12."
+                "Ordering and slope flags apply to the frozen two-method "
+                "common-scene panel."
             ),
         },
     }

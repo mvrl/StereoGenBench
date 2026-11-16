@@ -2,8 +2,8 @@
 
 Each released camera has an RGB video named `cam_XX_rgb.mp4` and a metric-depth
 video named `cam_XX_depth.mkv`. The depth container is lossless FFV1 with
-`gray16le` frames. Its uint16 samples are logarithmic codes, not a linear
-metres-per-unit representation.
+`gray16le` frames. Its uint16 samples are logarithmic codes and must be
+decoded before use as metres.
 
 For a stored code `q`:
 
@@ -21,20 +21,20 @@ quantization. Non-finite and negative source values were encoded as zero.
 Both boundary codes are ambiguous after encoding: `q = 1` can represent an
 exact `0.1 m` source value or lower clipping, and `q = 65535` can represent an
 exact `5000 m` source value or upper clipping. The masks report the stored
-boundary codes; neither mask proves that clipping occurred.
+boundary codes.
 
 The encoded quantity is `FinalImageZDepth.R`, i.e. camera-forward
 optical-axis depth (View-Z). In Unreal Engine 5.5's
 `MovieRenderQueue_WorldDepth` material, R is `SceneDepth`, G is
 `R / -dot(CameraDirectionVector, CameraVectorWS)` (camera-center ray range),
 and B is absolute world-position Z. Raw-EXR regeneration therefore requires
-OpenEXR 3.x and explicitly selects the named R component. Generic cv2/imageio
-arrays are rejected because they do not retain enough channel-name provenance
-to prove that they represent `FinalImageZDepth.R`.
+OpenEXR 3.x and selects the named R component. Generic cv2/imageio arrays are
+rejected because they drop the channel names needed to identify
+`FinalImageZDepth.R`.
 
 ## Python loader
 
-From the repository root:
+From the `generation/` directory:
 
 ```bash
 python -m pip install -r requirements-io.txt
@@ -67,17 +67,16 @@ RGB, depth, and `trajectory.json` are aligned by frame index:
 2. take that record's ordinal in the `frames` list;
 3. decode the RGB and depth frames at the same zero-based ordinal.
 
-Do not align RGB and depth using presentation timestamps or advertised
-container frame rates. Some released depth containers advertise `30 fps` while
-the RGB containers advertise `15 fps`; both contain the same 81 indexed scene
-frames. `SceneReader` intentionally ignores timestamps.
+Presentation timestamps and advertised container frame rates are unreliable
+for alignment. Some released depth containers advertise `30 fps` while the RGB
+containers advertise `15 fps`; both contain the same 81 indexed scene frames.
+`SceneReader` ignores timestamps.
 
 ## NPZ-to-FFV1 round-trip tool
 
-The exact public conversion path is included in
-`tools/depth_npz_ffv1_roundtrip.py`. Source NPZ files produced by the Unreal
-pipeline store depth in centimetres, so their release conversion uses
-`--meters-per-unit 0.01`:
+`tools/depth_npz_ffv1_roundtrip.py` implements the release conversion. Source
+NPZ files produced by the Unreal pipeline store depth in centimetres, so their
+conversion uses `--meters-per-unit 0.01`:
 
 ```bash
 python tools/depth_npz_ffv1_roundtrip.py source_depth.npz \

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze and prepare an isolated frame-20 extension of the verified PAIR run.
 
-The extension deliberately reuses the verified GenStereo/ZeroStereo G0
+The extension reuses the verified GenStereo/ZeroStereo G0
 pipeline without writing into, or deriving task outputs from, the frame-40
 run.  The parent run is used only as hash-bound evidence that the exact model
 assets and official-native pipeline completed successfully.

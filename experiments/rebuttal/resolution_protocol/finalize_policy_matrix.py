@@ -1080,8 +1080,8 @@ def main() -> None:
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "experiment_id": "EXP-RES-POLICY-01",
         "scientific_scope": (
-            "fixed-prediction scoring-policy sensitivity; diagnostic "
-            "intervals do not replace confirmatory scorer-grid decisions"
+            "fixed-prediction scoring-policy sensitivity with diagnostic "
+            "intervals; scorer-grid decisions are the confirmatory ones"
         ),
         "methods": sorted(EXPECTED_METHODS),
         "samples": EXPECTED_SAMPLES,

@@ -1,14 +1,14 @@
 """Decode the metric-depth videos released with StereoGenBench.
 
 The released ``*_depth.mkv`` files contain lossless FFV1 ``gray16le`` frames.
-The uint16 values are logarithmic depth codes, not linear depth units:
+The uint16 values are logarithmic depth codes and must be decoded before use
+as metres:
 
     q == 0: invalid
     q > 0: 0.1 * 50000 ** ((q - 1) / 65534) metres
 
 Code 1 is the lower-bound code and code 65535 is the upper-bound code. Either
-can represent an exact boundary value or a source value clipped to that bound,
-so neither boundary mask is proof that clipping occurred.
+can represent an exact boundary value or a source value clipped to that bound.
 """
 
 from __future__ import annotations
@@ -33,8 +33,8 @@ LOG_VALID_LEVELS = UINT16_MAX - 1
 class DecodedDepthFrame:
     """One decoded depth frame and its validity masks.
 
-    ``frame_index`` is the zero-based decoded-frame ordinal. It deliberately
-    does not use container timestamps.
+    ``frame_index`` is the zero-based decoded-frame ordinal; container
+    timestamps are ignored.
     """
 
     frame_index: int
@@ -129,9 +129,9 @@ def _require_av():
 def iter_depth_frames(path: str | Path) -> Iterator[DecodedDepthFrame]:
     """Yield all depth frames in decoded-frame order.
 
-    Container PTS/time-base values are intentionally ignored. This is required
-    because the released RGB and depth containers can advertise different
-    frame-rate metadata while still containing the same 81 indexed frames.
+    Container PTS/time-base values are ignored because the released RGB and
+    depth containers can advertise different frame-rate metadata while still
+    containing the same 81 indexed frames.
     """
 
     video_path = Path(path)
