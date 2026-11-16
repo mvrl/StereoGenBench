@@ -84,8 +84,8 @@ manifests and prediction assets, and reproducing those numbers requires both.
 
 ## Generate with your own assets
 
-`generation/plugin/` packages the production pipeline as an Unreal Engine 5.5
-plugin. You supply maps, characters, and animations, and one config file sets
+We are happy to provide a `generation/plugin/` packages the production pipeline as an Unreal Engine 5.5
+plugin. Developers can use it to configure their own dataset production. You supply maps, characters, and animations, and one config file sets
 the camera count, baseline distribution, focal range, resolution, clip length,
 and the places where characters stand.
 
