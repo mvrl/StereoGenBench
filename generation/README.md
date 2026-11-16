@@ -55,6 +55,13 @@ The bundled production loop:
 The public dataset contains the finalized per-scene videos and metadata from
 steps 8 and 9.
 
+## Generate with your own assets
+
+[`plugin/`](plugin/README.md) packages this pipeline as an Unreal plugin that
+runs in your own project. You list your maps, characters, and animations in
+one config file and choose the camera count, baseline distribution, focal
+range, resolution, and clip length.
+
 ## Load RGB, metric depth, and poses
 
 The frame-index-aligned loader is under
@@ -161,6 +168,9 @@ Common environment variables implemented by that launcher are:
   - depth archive conversion helper
 - `script/camera_extrinsics.json` and `script/spawn_point_registry.json`
   - rig geometry and trusted-spawn metadata
+- `plugin/`
+  - Unreal plugin, config file format, and command line for generating with
+    your own assets
 - `stereogenbench_io/`
   - public RGB/depth/pose loader with frame-index alignment
 - `tools/depth_npz_ffv1_roundtrip.py`

@@ -1,0 +1,47 @@
+# Four cameras on the content of Unreal's Third Person template.
+# Relative paths resolve against this file's directory.
+
+[project]
+uproject = "D:/UnrealProjects/MyProject/MyProject.uproject"
+# engine_root = "D:/UE_5.5"   # found from the Epic launcher when omitted
+
+[assets]
+# Each entry is one asset or a folder that is searched recursively.
+maps = ["/Game/ThirdPerson/Maps/ThirdPersonMap"]
+characters = [
+  "/Game/Characters/Mannequins/Meshes/SKM_Manny",
+  "/Game/Characters/Mannequins/Meshes/SKM_Quinn",
+]
+animations = [
+  "/Game/Characters/Mannequins/Animations/Manny/MM_Idle",
+  "/Game/Characters/Mannequins/Animations/Manny/MM_Walk_InPlace",
+  "/Game/Characters/Mannequins/Animations/Quinn/MF_Idle",
+]
+
+[cameras]
+count = 4
+baseline_mode = "uniform"          # gaussian | uniform | pairwise_uniform
+baseline_range_cm = [5, 30]
+focal_length_range_mm = [18, 85]
+resolution = [640, 640]
+
+[sequence]
+frame_count = 81
+fps = 15
+
+[run]
+output_dir = "output"
+scenes_per_map = 2
+seed = 0
+
+# Character spawn points for one map, in Unreal centimetres. Maps without an
+# entry are searched automatically.
+# [spawn."/Game/ThirdPerson/Maps/ThirdPersonMap"]
+# points_cm = [[0, 0, 0], [400, -200, 0]]
+# trusted = false   # true places the character exactly at each point
+
+# Any engine setting from script/ue_dataset_engine/config.py.
+# [advanced.camera_rig]
+# orbit_distance_max_cm = 400.0
+# [advanced.render]
+# spatial_sample_count = 4
