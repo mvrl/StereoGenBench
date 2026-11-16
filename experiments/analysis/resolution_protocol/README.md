@@ -3,8 +3,8 @@
 These helpers prepare runtime checks and finalize the original resolution
 experiment stages. Scientific settings are described in
 `RESOLUTION_PROTOCOL_PREREGISTRATION.md`; scheduler templates are in
-`../../../cluster/legacy/rebuttal/resolution_protocol/`.
+`../../../cluster/legacy/analysis/resolution_protocol/`.
 
 Historical verification requires the original frozen execution contract and
-source tree. Set `STEREOGENBENCH_REBUTTAL_SNAPSHOT` to that tree. The original
+source tree. Set `STEREOGENBENCH_SOURCE_SNAPSHOT` to that tree. The original
 run-specific execution record is kept in the original snapshot.

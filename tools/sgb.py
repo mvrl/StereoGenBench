@@ -13,12 +13,12 @@ COMMANDS = {
     'summary': 'evaluation/metrics/summarize_metrics_by_group.py',
     'summary-fid': 'evaluation/metrics/summarize_fid_by_group.py',
     'summary-fvd': 'evaluation/metrics/summarize_fvd_by_group.py',
-    'paired-manifest': 'experiments/rebuttal/prepare_paired_manifest.py',
-    'prepare-g0': 'experiments/rebuttal/prepare_g0_frame_inputs.py',
-    'score-frames': 'experiments/rebuttal/score_frame_predictions.py',
-    'merge-paired': 'experiments/rebuttal/merge_paired_metrics.py',
-    'analyze-paired': 'experiments/rebuttal/analyze_paired_baseline.py',
-    'analyze-resolution': 'experiments/rebuttal/analyze_resolution_ranking.py',
+    'paired-manifest': 'experiments/analysis/prepare_paired_manifest.py',
+    'prepare-g0': 'experiments/analysis/prepare_g0_frame_inputs.py',
+    'score-frames': 'experiments/analysis/score_frame_predictions.py',
+    'merge-paired': 'experiments/analysis/merge_paired_metrics.py',
+    'analyze-paired': 'experiments/analysis/analyze_paired_baseline.py',
+    'analyze-resolution': 'experiments/analysis/analyze_resolution_ranking.py',
     'prepare-transfer-eval': 'experiments/transfer/preparation/prepare_m2svid_eval.py',
 }
 

@@ -17,7 +17,7 @@ placeholder paths. For a new run, set the paths, save a frozen config, and recor
 its hash before scoring. Verify historical execution hashes against the
 original snapshot.
 
-Slurm files are in `../../../cluster/legacy/rebuttal/resolution_all11/`.
+Slurm files are in `../../../cluster/legacy/analysis/resolution_all11/`.
 The finalizer expects a staged template directory containing its
 `EXPECTED_TEMPLATE_FILES`, the selected config named
 `all11_resolution_config.frozen.json`, and a `TEMPLATE_SHA256SUMS` manifest.

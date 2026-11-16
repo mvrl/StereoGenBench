@@ -1,4 +1,4 @@
-# Rebuttal experiments
+# Benchmark analyses
 
 This directory covers paired-baseline comparisons, model/scorer resolution,
 G0 geometry, G1 camera adherence, and field-of-view-matched distributional metrics.
@@ -51,7 +51,7 @@ Use `--lower-is-better` when analyzing an error metric such as LPIPS.
 
 The validation rules for sample matching, units, failure accounting and
 statistical assumptions are documented in
-[rebuttal_protocol.md](../../docs/rebuttal_protocol.md).
+[analysis_protocol.md](../../docs/analysis_protocol.md).
 
 Cluster templates are in `../../cluster/legacy/`. Per-run manifests,
 predictions, checkpoints and runtime records are external inputs. Source

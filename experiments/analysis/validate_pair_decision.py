@@ -5,7 +5,7 @@ per-scene values required for a direct paired slope contrast.  This validator
 therefore requires both that analyzer JSON and the exact raw metric CSV used to
 produce it.  It independently rebuilds the frame -> pair -> scene/bin
 aggregation, verifies the analyzer endpoint/DiD statistics, computes the
-paired scene-level slope difference, and applies the complete rebuttal rule.
+paired scene-level slope difference, and applies the complete decision rule.
 
 Structural or provenance mismatches raise ``ValueError`` and produce no output.
 A scientifically valid negative result is not an error.  Incomplete coverage

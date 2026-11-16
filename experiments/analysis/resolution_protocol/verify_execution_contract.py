@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 
-CONTROL = Path(os.environ.get("STEREOGENBENCH_REBUTTAL_SNAPSHOT", "runs/rebuttal_snapshot"))
+CONTROL = Path(os.environ.get("STEREOGENBENCH_SOURCE_SNAPSHOT", "runs/source_snapshot"))
 
 TEMPLATE_ROLES = {
     "RESOLUTION_PROTOCOL_PREREGISTRATION.md": "scientific_preregistration",

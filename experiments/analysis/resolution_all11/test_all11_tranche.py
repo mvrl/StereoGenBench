@@ -31,7 +31,7 @@ from prepare_all11_inventory import build_task_plan, select_complete_case
 
 
 ROOT = Path(__file__).resolve().parent
-SCHEDULER_DIR = ROOT.parents[2] / "cluster/legacy/rebuttal/resolution_all11"
+SCHEDULER_DIR = ROOT.parents[2] / "cluster/legacy/analysis/resolution_all11"
 CONFIG_PATH = ROOT / "all11_resolution_config.example.json"
 
 

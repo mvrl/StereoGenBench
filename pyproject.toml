@@ -17,5 +17,5 @@ where = ["generation"]
 include = ["stereogenbench_io*"]
 
 [tool.pytest.ini_options]
-testpaths = ["generation/tests", "evaluation/tests", "experiments/rebuttal/tests", "experiments/rebuttal/resolution_all11", "tests"]
+testpaths = ["generation/tests", "evaluation/tests", "experiments/analysis/tests", "experiments/analysis/resolution_all11", "tests"]
 pythonpath = ["generation", "generation/script", "evaluation/metrics"]

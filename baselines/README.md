@@ -39,5 +39,5 @@ python baselines/uniform/StereoDiffusion/scripts/run_stereodiffusion_oracle_unif
 
 Each adapter keeps its method's historical preprocessing and model interface,
 so input assumptions differ between G0 geometry, monocular estimates, and G1
-camera conditioning. Use the [rebuttal workflow](../experiments/rebuttal/README.md)
+camera conditioning. Use the [analysis workflow](../experiments/analysis/README.md)
 for controlled frame-level comparisons.

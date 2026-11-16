@@ -1,8 +1,9 @@
 # StereoGenBench
 
-Tools for generating the six-camera StereoGenBench dataset, evaluating stereo
-generation methods, and running the paired-baseline, resolution, geometry, and
-transfer experiments.
+StereoGenBench is a synthetic six-camera stereo-video dataset rendered in
+Unreal Engine, together with the tools to load it, generate more of it from
+your own assets, evaluate stereo generation methods on it, and analyze the
+results.
 
 ![Three released scenes, one per baseline regime, each shown as the first RGB frame and colour-coded depth of its six cameras](docs/figures/dataset_preview.jpg)
 
@@ -11,18 +12,28 @@ Each row is one scene of the
 one per baseline regime: the first frame and the depth map (blue near, red
 far) of its six synchronized cameras.
 
-## Layout
+## Dataset
 
-| Directory | Contents |
+- 8,493 scenes across 25 maps: 7,754 for training and 739 for evaluation
+- Six synchronized cameras per scene (15 view pairs), 1280 x 1280, 81 frames
+  at 15 fps
+- RGB video, metric depth, and per-frame camera poses for every camera
+- Three baseline regimes: `IPD_Gaussian`, `Uniform`, and `Pairwise_Uniform`
+
+Download it from
+[Hugging Face](https://huggingface.co/datasets/stereo-dataset/stereo-dataset).
+The [dataset terms](DATASET_LICENSE.md) apply.
+
+## What you can do
+
+| Task | Start here |
 | --- | --- |
-| `generation/` | Unreal Engine production pipeline and `stereogenbench_io` RGB/depth/pose loader |
-| `generation/plugin/` | Unreal plugin that runs the pipeline on your own maps, characters, and animations |
-| `evaluation/` | Current-release manifests, frame/video metrics, and summaries |
-| `baselines/` | Inference adapters and benchmark input preparation |
-| `experiments/rebuttal/` | Paired-baseline, resolution, and G0/G1 analyses |
-| `experiments/transfer/` | M2SVid training overlay and sim-to-real preparation |
-| `cluster/legacy/` | Slurm templates from the original runs |
-| `docs/` | Protocol, source inventory, and testing notes |
+| Load RGB, metric depth, and camera poses | [`generation/`](generation/README.md#load-rgb-metric-depth-and-poses) |
+| Generate scenes from your own Unreal maps, characters, and animations | [`generation/plugin/`](generation/plugin/README.md) |
+| Inspect or rebuild the production pipeline | [`generation/`](generation/README.md) |
+| Evaluate a stereo generation method | [`evaluation/`](evaluation/README.md) and [`baselines/`](baselines/README.md) |
+| Compare methods and measure sensitivity to baseline, resolution, geometry, and camera conditioning | [`experiments/analysis/`](experiments/analysis/README.md) |
+| Train M2SVid on the dataset and prepare sim-to-real evaluation | [`experiments/transfer/`](experiments/transfer/README.md) |
 
 ## Install
 
@@ -37,7 +48,20 @@ For learned evaluation metrics, install `evaluation/requirements.txt` in the
 environment containing the relevant model assets. Each baseline method and
 M2SVid runs in its own upstream environment.
 
-## Quick start
+## Load a scene
+
+```python
+from stereogenbench_io import SceneReader
+
+reader = SceneReader("/path/to/Stereo_dataset/train/Uniform/Car_Dealer/scene_000010")
+sample = reader.load_frame(camera_index=0, frame_index=20)
+sample.rgb, sample.depth.meters, sample.pose
+```
+
+RGB, depth, and pose are matched by frame index. `generation/tools/preview_sheet.py`
+draws the preview above for any set of scenes.
+
+## Evaluate predictions
 
 ```bash
 python tools/sgb.py --list
@@ -51,12 +75,12 @@ python tools/sgb.py evaluate \
 ```
 
 Video predictions use `<pred-root>/<sample_view_id>/generated_<target_view>.mp4`.
-Rebuttal frame predictions use `<prediction-root>/<sample_id>.png` with their
+The frame-level analyses read `<prediction-root>/<sample_id>.png` with their
 own manifest schema.
 
 The bundled 739-scene manifest describes the current dataset release. The
-paper and rebuttal runs used their own frozen manifests and prediction assets,
-and reproducing those numbers requires both.
+paper's runs and the analyses in `experiments/analysis/` used their own frozen
+manifests and prediction assets, and reproducing those numbers requires both.
 
 ## Generate with your own assets
 
@@ -105,17 +129,25 @@ Two scenes rendered by the plugin with six cameras at 1280 x 1280. The
 [plugin guide](generation/plugin/README.md) covers the config reference, spawn
 points, output layout, and verified runs.
 
-## Workflows
+## Repository layout
 
-- [Generate data and load scenes](generation/README.md)
-- [Generate with your own Unreal assets](generation/plugin/README.md)
-- [Evaluate predictions](evaluation/README.md)
-- [Run baseline adapters](baselines/README.md)
-- [Run rebuttal analyses](experiments/rebuttal/README.md)
-- [Prepare M2SVid transfer experiments](experiments/transfer/README.md)
+| Directory | Contents |
+| --- | --- |
+| `generation/` | Unreal Engine production pipeline and `stereogenbench_io` RGB/depth/pose loader |
+| `generation/plugin/` | Unreal plugin that runs the pipeline on your own maps, characters, and animations |
+| `evaluation/` | Current-release manifests, frame/video metrics, and summaries |
+| `baselines/` | Inference adapters and benchmark input preparation |
+| `experiments/analysis/` | Paired-baseline, resolution, geometry, and camera-adherence analyses |
+| `experiments/transfer/` | M2SVid training overlay and sim-to-real preparation |
+| `cluster/legacy/` | Slurm templates from the original runs |
+| `docs/` | Analysis protocol, source inventory, and testing notes |
+
+## Reference
+
+- [Analysis protocol](docs/analysis_protocol.md)
 - [Sources and licenses](docs/SOURCES.md)
 - [Testing](docs/VALIDATION.md)
 
 Dataset media, pretrained weights, generated predictions, Unreal/Fab assets,
 and local environments are supplied separately. Authored code is MIT licensed;
-the M2SVid overlay retains its Apache 2.0 license. See [dataset terms](DATASET_LICENSE.md).
+the M2SVid overlay retains its Apache 2.0 license.

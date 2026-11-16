@@ -32,7 +32,7 @@ and original source hashes.
 ## Changes from the original sources
 
 - Combined the separate source trees under generation, evaluation, baselines,
-  rebuttal and transfer workflows, with one command index and root test setup.
+  analysis and transfer workflows, with one command index and root test setup.
 - Consolidated repeated launcher settings, metric grouping/CSV helpers,
   FID/FVD summary code, file hashing, PyAV imports, and transfer video encoding.
 - Removed superseded evaluator copies.

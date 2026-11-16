@@ -1,4 +1,4 @@
-# Rebuttal protocol
+# Analysis protocol
 
 ## Inputs and scoring
 
